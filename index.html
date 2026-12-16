@@ -1275,30 +1275,61 @@
     });
 
     async function initApp() {
-      let savedMap = {};
+      let localList = [];
+      const savedMap = {};
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          JSON.parse(raw).forEach((item) => {
-            savedMap[item.url || item.id] = item;
-          });
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            localList = parsed;
+            parsed.forEach((item) => {
+              const key = item.url ? item.url.trim() : `${item.date}|${item.title}`;
+              savedMap[key] = item;
+            });
+          }
         }
       } catch (e) {}
 
+      let remoteList = [];
       try {
         const res = await fetch(`./articles.json?v=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const remote = await res.json();
-          if (Array.isArray(remote) && remote.length > 0) {
-            state.articles = remote.map((a) => {
-              const prev = savedMap[a.url || a.id];
-              return prev ? { ...a, reviewed: prev.reviewed, bookmarked: prev.bookmarked, memo: prev.memo } : a;
-            });
-            renderAll();
-            return;
-          }
+          if (Array.isArray(remote)) remoteList = remote;
         }
       } catch (e) {}
+
+      if (remoteList.length > 0 || localList.length > 0) {
+        const mergedMap = new Map();
+        // 1) Keep all locally added/imported articles from localStorage
+        localList.forEach((item) => {
+          const key = item.url ? item.url.trim() : `${item.date}|${item.title}`;
+          mergedMap.set(key, item);
+        });
+        // 2) Merge remote articles.json items without dropping local ones
+        remoteList.forEach((a) => {
+          const key = a.url ? a.url.trim() : `${a.date}|${a.title}`;
+          const prev = savedMap[key];
+          if (prev) {
+            mergedMap.set(key, {
+              ...a,
+              reviewed: prev.reviewed,
+              bookmarked: prev.bookmarked,
+              memo: prev.memo,
+              tags: Array.isArray(prev.tags) && prev.tags.length > 0 ? prev.tags : (a.tags || [])
+            });
+          } else {
+            mergedMap.set(key, a);
+          }
+        });
+        state.articles = Array.from(mergedMap.values()).sort((a, b) =>
+          a.date < b.date ? 1 : a.date > b.date ? -1 : 0
+        );
+        saveArticles();
+        renderAll();
+        return;
+      }
 
       state.articles = loadArticles();
       renderAll();
