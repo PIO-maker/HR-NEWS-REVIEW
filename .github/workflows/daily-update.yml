@@ -1,1 +1,31 @@
+name: Daily HR & Labor News Update (07:00 KST)
 
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 매일 KST 오전 7시 (월~일, 공휴일 포함)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch 24h HR & labor articles (prev 07:00 ~ today 07:00 KST)
+        run: python3 scripts/fetch_hr_news.py
+
+      - name: Commit and push articles.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add articles.json
+          git diff --staged --quiet || (git commit -m "chore: update daily HR news 07:00 KST" && git push)
