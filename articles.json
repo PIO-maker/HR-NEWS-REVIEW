@@ -69,75 +69,6 @@
     "memo": ""
   },
   {
-    "id": "art-20261217-4",
-    "title": "직장 내 괴롭힘 5년새 3배 증가…회사 작을수록 많았다",
-    "source": "중앙일보",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "노무사건",
-    "tags": [
-      "직장내괴롭힘",
-      "예방교육",
-      "노무사건"
-    ],
-    "bullets": [
-      "직장 내 괴롭힘 신고 건수가 2020년 5,823건에서 지난해 1만 6,373건으로 5년 새 약 3배 급증했으며, 올해는 8월 기준 1만 3,848건이 접수됨",
-      "사업장 규모에 따른 격차가 뚜렷해 예방교육 실시율은 300인 이상 기업이 85.2%인 반면 10인 미만 사업장은 52.7%에 그침",
-      "신고 사건에 대한 조사·대응률 역시 300인 이상은 60.6%, 10인 미만은 27.9%로 소규모 사업장일수록 관리 사각지대가 큰 것으로 나타남"
-    ],
-    "summary": "직장 내 괴롭힘 신고가 5년 새 약 3배 증가했으며 소규모 사업장일수록 예방교육과 조사 대응률이 낮게 나타남.",
-    "url": "https://www.koreadaily.com/article/20261216071042579",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-5",
-    "title": "삼성전자, DX부문 임원 600명 전원 내년 연봉 동결…흑자 전환 총력",
-    "source": "전자신문",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "보상·근로시간",
-    "tags": [
-      "연봉동결",
-      "임원인사",
-      "평가·보상"
-    ],
-    "bullets": [
-      "삼성전자가 2·3분기 연속 각 8,000억 원 규모의 영업손실을 기록한 DX부문 임원 600명 전원의 내년 연봉을 동결하기로 결정함",
-      "이번 동결 조치는 개인 고과나 해외 영입 여부와 무관하게 전원에게 일괄 적용됨",
-      "임원 승진자 규모도 61명으로 전년(92명) 대비 약 34% 축소되며 실적 회복 중심의 비상 경영 기조를 강화함"
-    ],
-    "summary": "삼성전자 DX부문이 임원 600명 전원의 내년 연봉을 일괄 동결하고 승진자 수도 전년 대비 34% 축소함.",
-    "url": "https://www.etnews.com/20261216000298",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-6",
-    "title": "매달 받는 복지포인트도 임금인가요",
-    "source": "매일노동뉴스",
-    "date": "2026-12-14",
-    "scrapedDate": "2026-12-17",
-    "category": "보상·근로시간",
-    "tags": [
-      "복지포인트",
-      "통상임금",
-      "대법원"
-    ],
-    "bullets": [
-      "기업이 매달 지급하는 선택적 복지포인트의 임금성 판단 기준을 대법원 전원합의체 판례(2019.8.22. 선고 2016다48785) 중심으로 정리함",
-      "사용 용도가 제한되고 타인 양도가 불가능하며 미사용 시 소멸되는 복지포인트는 근로기준법상 임금에 해당하지 않는다고 판단함",
-      "이에 따라 통상임금·평균임금 산정 시 사내 복지포인트 운영 규정의 지급 요건과 사용 제한 조건을 구분해 점검할 필요가 있음"
-    ],
-    "summary": "대법원 전원합의체 판결 기준으로 사용 용도 제한·양도 불가 복지포인트의 임금성 부정 법리를 정리함.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238228",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
     "id": "art-20261217-7",
     "title": "1987년생도 희망퇴직…은행권 인력 재편 속도",
     "source": "서울경제",
@@ -156,29 +87,6 @@
     ],
     "summary": "신한은행이 만 39세(1987년생)까지 희망퇴직 대상을 확대하며 은행권 인력 재편이 가속화됨.",
     "url": "https://www.sedaily.com/article/20127538",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-8",
-    "title": "우아한형제들, 내년부터 '배민'으로 사명 바꾼다",
-    "source": "한국경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "조직개편",
-      "사명변경",
-      "브랜드"
-    ],
-    "bullets": [
-      "우아한형제들이 2027년 1월부터 사명을 '배민(Baemin Corp.)'으로 변경하기로 결정함",
-      "물류·배달 자회사 우아한청년들의 사명 역시 '배민커넥트'로 함께 바뀔 예정임",
-      "서비스 브랜드와 법인명을 일치시켜 대외 인지도 제고 및 조직 정체성 통합을 추진하는 조치로 풀이됨"
-    ],
-    "summary": "우아한형제들이 2027년 1월 사명을 '배민'으로 변경하고 우아한청년들은 '배민커넥트'로 바꿀 예정임.",
-    "url": "https://www.hankyung.com/article/2026121645591",
     "reviewed": false,
     "bookmarked": false,
     "memo": ""
@@ -225,6 +133,288 @@
     ],
     "summary": "고용노동부가 국책연구기관·학계와 함께 AI 전환 및 원하청 교섭 등 청년 일자리·임금 격차 해법을 논의함.",
     "url": "https://www.mt.co.kr/economy/2026/12/17/2026121708345297897",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-1",
+    "title": "노동부 장관 “정년연장 대상 11만명…청년 채용 줄지 않게 지원”",
+    "source": "서울경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "정년"
+    ],
+    "summary": "노동부 장관 “정년연장 대상 11만명…청년 채용 줄지 않게 지원” 서울경제",
+    "bullets": [
+      "노동부 장관 “정년연장 대상 11만명…청년 채용 줄지 않게 지원” 서울경제"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE92ZGo0YUFiQkNLbmNLZ0lDNFRRZ1NJVXJmYnJocDIzMHMyQ3dnVjE1QVV3cV9Gbi1ITVR1Q3lUN3pmOUhaRkxaak5aRTlEV0NxVWE00gFTQVVfeXFMT3ZkajRhQWJCQ0tuY0tnSUM0VFFnU0lVcmZicmhwMjMwczJDd2dWMTVBVXdxX0ZuLUhNVHVDeVQ3emY5SFpGTFpqTlpFOURXQ3FVYTQ?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-2",
+    "title": "신한은행, 근속 15년 이상 희망퇴직 시행 … 만 39세도 대상 포함",
+    "source": "뉴데일리 경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "희망퇴직"
+    ],
+    "summary": "신한은행, 근속 15년 이상 희망퇴직 시행 … 만 39세도 대상 포함 (뉴데일리 경제, 2026-12-16 보도)",
+    "bullets": [
+      "신한은행, 근속 15년 이상 희망퇴직 시행 … 만 39세도 대상 포함 (뉴데일리 경제, 2026-12-16 보도)"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mbjNVME9oSWFSbHVFeFZTc0ZheEJlejdTQUdCVEprLWJsa2thbVdueWxDeTB2bmQ0Yi15YW5fbEdvdEFuaUgwSUJVaGRhRy1mem9ZWUVYamZlZXQwOFJvNHM0N3FSbUdxbE91VnRqSlBnMUJPdjhfQUpLTdIBgAFBVV95cUxQT3dPQ28yTmUycHBidXByYkNOYkNNY2diTTl0N1FnT2xieXNRbEVLQUpvTkpVR0pIMW53dWdJeEdfb0pBWlp4bTlNdThBaHNjVzVBVzNEVkR3TE5BSWdDTUdka2Y3RGxJUHluMzZ4Vy1VNXVpMWs4QUJBb2pKUnVVdg?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-3",
+    "title": "노동장관 \"정년연장 대상 11만명 추정…신입채용 줄지 않도록 지원\"",
+    "source": "파이낸셜뉴스",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "정년"
+    ],
+    "summary": "노동장관 \"정년연장 대상 11만명 추정…신입채용 줄지 않도록 지원\" 파이낸셜뉴스",
+    "bullets": [
+      "노동장관 \"정년연장 대상 11만명 추정…신입채용 줄지 않도록 지원\" 파이낸셜뉴스"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tcExTMVRiUWRiWWp0S1l1YUJwems2THc2U2FBSndYTXU0U0Q1YkJ5eHJlRUt5WURYTUxmWjZvY2xpZFpSNGdZbEZrdmRoZml1azRWcGlXWldEdw?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-4",
+    "title": "노동장관 \"정년연장, 청년 일자리 충돌…공공 채용 감소 없게 지원\"",
+    "source": "머니투데이",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "정년"
+    ],
+    "summary": "노동장관 \"정년연장, 청년 일자리 충돌…공공 채용 감소 없게 지원\" 머니투데이",
+    "bullets": [
+      "노동장관 \"정년연장, 청년 일자리 충돌…공공 채용 감소 없게 지원\" 머니투데이"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5RelpCTC1XMnJZR1Z5MWVmVVJVV2l6Tk5OM2Z6Yjh6d2hmUklrVzVneTVaYXZXdEpLWm9jN1BUb2U2SzBxeHhpOElsLU5NMk9udjlodXVMVmt1dGN5c3pRLXBoc3Z5OHNaNXJz0gFwQVVfeXFMT05OUThWMTc3UVBlZG9WbFhkcWx3RGtHOGdWc2xQXzhQLXR6NFhZWFdFT3RwcHVHR0s2RDdybnJKRlBrdkFMWkplTjVIWnpVSG1lN3NkN0RBaDhyWlI3Ymp4V1VMbDJob2NvZW5CWEtMMw?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-5",
+    "title": "노동 장관 “정년연장 땐 임금·직무 재설계…AI·청년으로 숙련 이어야”",
+    "source": "서울경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "보상·근로시간",
+    "tags": [
+      "임금"
+    ],
+    "summary": "노동 장관 “정년연장 땐 임금·직무 재설계…AI·청년으로 숙련 이어야” 서울경제",
+    "bullets": [
+      "노동 장관 “정년연장 땐 임금·직무 재설계…AI·청년으로 숙련 이어야” 서울경제"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UeC1PckJoa3RRR21KS2JWOFdEVWFTdUlva09FZ0hZT0Vsc2Y4aFREQ1N6OUprbUNudExVNEppOEFDU1NiZmlvVUhiWDFkVkRYY3fSAVNBVV95cUxOWmw2ZTdDTjFWUlpyRjdTNXhKZVM4YV9aZXRfUUxEbm1PeDJMSTJMWUFwc3o5dm1TS2hGelpXYV9FbE5UYlM1QWVuR2NmV2U4S29xZw?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-6",
+    "title": "만 39세도 대상…은행권 연말 희망퇴직 본격화",
+    "source": "서울경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "희망퇴직"
+    ],
+    "summary": "만 39세도 대상…은행권 연말 희망퇴직 본격화 서울경제",
+    "bullets": [
+      "만 39세도 대상…은행권 연말 희망퇴직 본격화 서울경제"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5DaXNhZTk4UWlGOFN2eXJCNHRTRjNybkxxelBwM3BWbFBVYXYxcHB3VTVlWkhBM2lSOVZJNXM0VW9GMXBhMV9va195NkxIYW5FZkHSAVNBVV95cUxOM1NqSFNMT182aVJyX2dsY0NhS2VfZVEyOFprRUtlNlJkTmEwYW9ETldGU29KNTFyN1lNcEtqV3psOTQyWDc3cndobUlJQjhiX3ZQRQ?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-7",
+    "title": "신한銀, 39세 이상 직원 대상 희망퇴직…최대 31개월 임금 지급",
+    "source": "머니투데이",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "보상·근로시간",
+    "tags": [
+      "임금"
+    ],
+    "summary": "신한銀, 39세 이상 직원 대상 희망퇴직…최대 31개월 임금 지급 머니투데이",
+    "bullets": [
+      "신한銀, 39세 이상 직원 대상 희망퇴직…최대 31개월 임금 지급 머니투데이"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rZE9iZXd6cTNKQXI4d3FqSlA0dGxiTFBLQUZReUwzSjNKM2xscTgxcTRiRXBtdldyWi0xeXVrVWc2UVVIMnU5ZGZXTXBSWXZqUUpUVERHa3M4bUxRdElTXzByVEhjMEIyd2Fv0gFwQVVfeXFMT2pLVy1WUGxaY1V2NVVLNW5sSjhpOXZQTndKVE4xdTZ0Z3NzSWxBVncyRzg5WmEtWWhiNkNnSUg2aHRCMy1pa2dxaVUtZEV0cnotMDFyeE5FX25EaXh2M2VlOHI4azNCc2c5X2VuUlBCMg?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-8",
+    "title": "[단독] 대신증권, 50세도 희망퇴직 배경은? [fn마켓워치]",
+    "source": "파이낸셜뉴스",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "희망퇴직"
+    ],
+    "summary": "[단독] 대신증권, 50세도 희망퇴직 배경은? [fn마켓워치] 파이낸셜뉴스",
+    "bullets": [
+      "[단독] 대신증권, 50세도 희망퇴직 배경은? [fn마켓워치] 파이낸셜뉴스"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjWElzWElvV2drUEZPZkhFR3AxR1hyT0MwREExVWZyWjh3LU1Lc2V4b0lILVprdWpDUllKLWRyQ2Q4Y0JHTXVjT0x3UnMtRWI2N3ZmNnFyT2FUUQ?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-9",
+    "title": "노동장관도 정년연장 부작용 언급…\"좋은 일자리서 세대 간 충돌 우려\"",
+    "source": "한국경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "정년"
+    ],
+    "summary": "노동장관도 정년연장 부작용 언급…\"좋은 일자리서 세대 간 충돌 우려\" 한국경제",
+    "bullets": [
+      "노동장관도 정년연장 부작용 언급…\"좋은 일자리서 세대 간 충돌 우려\" 한국경제"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01aDRkVzdpTkQyN21OeGI4eUVaMGNfa09jUzQzN09VbkFqWXVBWW9uTjVPM2RCa2NKVWROaW9Pb2ZlN25wb0ZGaHZQb2JsUi1adGNxa1F5S01qQQ?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-10",
+    "title": "악화하는 고용동향에 청년실업 '빨간불'…정년연장 논란 점화",
+    "source": "매일경제 마켓",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "정년"
+    ],
+    "summary": "악화하는 고용동향에 청년실업 '빨간불'…정년연장 논란 점화 매일경제 마켓",
+    "bullets": [
+      "악화하는 고용동향에 청년실업 '빨간불'…정년연장 논란 점화 매일경제 마켓"
+    ],
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1VRGtXcDVpbHpFa01IaXlRclNMVUVSNnBtOC1rYW10LUtzMGtnTy1RZWRGT0MwMV9ibjJOSTFPVFdpRHVabFRwWkZxeWVGS2FmTVE?oc=5",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-4",
+    "title": "직장 내 괴롭힘 5년새 3배 증가…회사 작을수록 많았다",
+    "source": "중앙일보",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "노무사건",
+    "tags": [
+      "직장내괴롭힘",
+      "예방교육",
+      "노무사건"
+    ],
+    "bullets": [
+      "직장 내 괴롭힘 신고 건수가 2020년 5,823건에서 지난해 1만 6,373건으로 5년 새 약 3배 급증했으며, 올해는 8월 기준 1만 3,848건이 접수됨",
+      "사업장 규모에 따른 격차가 뚜렷해 예방교육 실시율은 300인 이상 기업이 85.2%인 반면 10인 미만 사업장은 52.7%에 그침",
+      "신고 사건에 대한 조사·대응률 역시 300인 이상은 60.6%, 10인 미만은 27.9%로 소규모 사업장일수록 관리 사각지대가 큰 것으로 나타남"
+    ],
+    "summary": "직장 내 괴롭힘 신고가 5년 새 약 3배 증가했으며 소규모 사업장일수록 예방교육과 조사 대응률이 낮게 나타남.",
+    "url": "https://www.koreadaily.com/article/20261216071042579",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-5",
+    "title": "삼성전자, DX부문 임원 600명 전원 내년 연봉 동결…흑자 전환 총력",
+    "source": "전자신문",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "보상·근로시간",
+    "tags": [
+      "연봉동결",
+      "임원인사",
+      "평가·보상"
+    ],
+    "bullets": [
+      "삼성전자가 2·3분기 연속 각 8,000억 원 규모의 영업손실을 기록한 DX부문 임원 600명 전원의 내년 연봉을 동결하기로 결정함",
+      "이번 동결 조치는 개인 고과나 해외 영입 여부와 무관하게 전원에게 일괄 적용됨",
+      "임원 승진자 규모도 61명으로 전년(92명) 대비 약 34% 축소되며 실적 회복 중심의 비상 경영 기조를 강화함"
+    ],
+    "summary": "삼성전자 DX부문이 임원 600명 전원의 내년 연봉을 일괄 동결하고 승진자 수도 전년 대비 34% 축소함.",
+    "url": "https://www.etnews.com/20261216000298",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-8",
+    "title": "우아한형제들, 내년부터 '배민'으로 사명 바꾼다",
+    "source": "한국경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "조직개편",
+      "사명변경",
+      "브랜드"
+    ],
+    "bullets": [
+      "우아한형제들이 2027년 1월부터 사명을 '배민(Baemin Corp.)'으로 변경하기로 결정함",
+      "물류·배달 자회사 우아한청년들의 사명 역시 '배민커넥트'로 함께 바뀔 예정임",
+      "서비스 브랜드와 법인명을 일치시켜 대외 인지도 제고 및 조직 정체성 통합을 추진하는 조치로 풀이됨"
+    ],
+    "summary": "우아한형제들이 2027년 1월 사명을 '배민'으로 변경하고 우아한청년들은 '배민커넥트'로 바꿀 예정임.",
+    "url": "https://www.hankyung.com/article/2026121645591",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": ""
+  },
+  {
+    "id": "art-20261217-6",
+    "title": "매달 받는 복지포인트도 임금인가요",
+    "source": "매일노동뉴스",
+    "date": "2026-12-14",
+    "scrapedDate": "2026-12-17",
+    "category": "보상·근로시간",
+    "tags": [
+      "복지포인트",
+      "통상임금",
+      "대법원"
+    ],
+    "bullets": [
+      "기업이 매달 지급하는 선택적 복지포인트의 임금성 판단 기준을 대법원 전원합의체 판례(2019.8.22. 선고 2016다48785) 중심으로 정리함",
+      "사용 용도가 제한되고 타인 양도가 불가능하며 미사용 시 소멸되는 복지포인트는 근로기준법상 임금에 해당하지 않는다고 판단함",
+      "이에 따라 통상임금·평균임금 산정 시 사내 복지포인트 운영 규정의 지급 요건과 사용 제한 조건을 구분해 점검할 필요가 있음"
+    ],
+    "summary": "대법원 전원합의체 판결 기준으로 사용 용도 제한·양도 불가 복지포인트의 임금성 부정 법리를 정리함.",
+    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238228",
     "reviewed": false,
     "bookmarked": false,
     "memo": ""
