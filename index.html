@@ -11,11 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand: #7c0a24;
-      --brand-hover: #64081d;
-      --brand-soft: #fdf2f4;
-      --bg-page: #faf9f7;
-      --border-subtle: #e9e7e4;
+      --brand: #2c3e50;
+      --brand-hover: #1e2b38;
+      --brand-soft: #f4f6f9;
+      --bg-page: #f7f8fa;
+      --border-subtle: #e5e8ec;
     }
     body {
       font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -44,7 +44,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Top Header -->
-  <header class="bg-white/95 backdrop-blur-sm border-b border-[#eceae6] sticky top-0 z-30">
+  <header class="bg-white/95 backdrop-blur-sm border-b border-[#e5e8ec] sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2.5">
       <!-- Brand -->
       <button id="btnBrandReset" type="button" class="flex items-center gap-2 shrink-0 text-left">
@@ -53,14 +53,14 @@
         </div>
         <div class="leading-none">
           <span class="text-sm sm:text-base font-extrabold tracking-tight brand-text">HR·노무</span>
-          <span class="text-sm sm:text-base font-medium tracking-tight text-[#8f384c] ml-1">Issue Brief</span>
+          <span class="text-sm sm:text-base font-medium tracking-tight text-[#526475] ml-1">Issue Brief</span>
         </div>
       </button>
 
       <!-- Pill Search Bar (Desktop/Tablet) -->
       <div class="relative flex-1 max-w-xs hidden sm:block">
         <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input id="searchInput" type="text" placeholder="기사 검색" class="w-full pl-9 pr-3 py-1.5 text-sm rounded-full bg-neutral-100/80 border border-[#e6e4e0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24] transition" />
+        <input id="searchInput" type="text" placeholder="기사 검색" class="w-full pl-9 pr-3 py-1.5 text-sm rounded-full bg-neutral-100/80 border border-[#e0e4e9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50] transition" />
       </div>
 
       <!-- Compact Action Icons -->
@@ -77,7 +77,7 @@
         <button id="btnGithubGuide" type="button" class="hidden sm:inline-flex p-2 rounded-full text-neutral-600 hover:bg-neutral-100 transition" title="GitHub 배포 가이드" aria-label="GitHub 배포 가이드">
           <i data-lucide="github" class="w-4 h-4"></i>
         </button>
-        <button id="btnAddArticle" type="button" class="ml-0.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white shadow-xs transition">
+        <button id="btnAddArticle" type="button" class="ml-0.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold brand-bg hover:bg-[#1e2b38] text-white shadow-xs transition">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">기사 추가</span>
         </button>
@@ -88,7 +88,7 @@
     <div id="mobileSearchWrap" class="hidden sm:hidden px-3.5 pb-2.5">
       <div class="relative">
         <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input id="mobileSearchInput" type="text" placeholder="기사 제목, 출처, #태그 검색" class="w-full pl-9 pr-3 py-2 text-sm rounded-full bg-neutral-100 border border-[#e6e4e0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+        <input id="mobileSearchInput" type="text" placeholder="기사 제목, 출처, #태그 검색" class="w-full pl-9 pr-3 py-2 text-sm rounded-full bg-neutral-100 border border-[#e0e4e9] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
       </div>
     </div>
   </header>
@@ -96,7 +96,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-5 py-4 space-y-4">
     <!-- Unified Filter Card (Inspired by KMBA PEOPLE HR Issue Brief) -->
-    <section class="bg-white rounded-2xl border border-[#eceae6] p-3.5 sm:p-4 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3.5">
+    <section class="bg-white rounded-2xl border border-[#e5e8ec] p-3.5 sm:p-4 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3.5">
       <!-- Period Row -->
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2 flex-wrap">
@@ -108,7 +108,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="btnClearPeriod" type="button" class="hidden text-xs font-medium text-neutral-500 hover:text-neutral-800 transition">전체 보기</button>
-          <button id="btnOpenCalendar" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold brand-text bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#f2d0d7] transition">
+          <button id="btnOpenCalendar" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold brand-text bg-[#f4f6f9] hover:bg-[#edf1f5] border border-[#dde4ec] transition">
             <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
             <span>달력</span>
           </button>
@@ -131,8 +131,8 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-neutral-500">카테고리</span>
           <div class="flex items-center gap-1.5">
-            <button id="btnToggleUnreviewed" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition">미완료만</button>
-            <button id="btnToggleBookmarked" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition">중요만</button>
+            <button id="btnToggleUnreviewed" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#dde1e7] bg-white text-neutral-600 hover:bg-neutral-50 transition">미완료만</button>
+            <button id="btnToggleBookmarked" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#dde1e7] bg-white text-neutral-600 hover:bg-neutral-50 transition">중요만</button>
           </div>
         </div>
         <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
@@ -170,19 +170,19 @@
     <div id="articlesContainer" class="space-y-2.5"></div>
 
     <!-- Quick Reference Channels Footer -->
-    <footer class="pt-4 pb-6 border-t border-[#e9e7e4] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+    <footer class="pt-4 pb-6 border-t border-[#e5e8ec] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
       <span class="font-medium">주요 검색 채널</span>
       <div class="flex flex-wrap items-center gap-1.5">
-        <a href="https://news.google.com/search?q=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80&hl=ko&gl=KR&ceid=KR%3Ako" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
+        <a href="https://news.google.com/search?q=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80&hl=ko&gl=KR&ceid=KR%3Ako" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e0e4e9] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
           Google 뉴스 <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
-        <a href="https://search.naver.com/search.naver?where=news&query=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
+        <a href="https://search.naver.com/search.naver?where=news&query=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e0e4e9] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
           네이버 뉴스 <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
-        <a href="https://www.moel.go.kr/news/enews/report/enewsList.do" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
+        <a href="https://www.moel.go.kr/news/enews/report/enewsList.do" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e0e4e9] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
           고용노동부 <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
-        <a href="https://www.worklaw.co.kr/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-[#7c0a24] text-neutral-700 transition inline-flex items-center gap-1">
+        <a href="https://www.worklaw.co.kr/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e0e4e9] hover:border-[#2c3e50] text-neutral-700 transition inline-flex items-center gap-1">
           노동법률 <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
       </div>
@@ -191,7 +191,7 @@
 
   <!-- Full Calendar Date Range Modal -->
   <div id="modalCalendar" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-xl border border-[#eceae6] space-y-3">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-xl border border-[#e5e8ec] space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
           <i data-lucide="calendar-days" class="w-4 h-4 brand-text"></i>
@@ -202,7 +202,7 @@
         </button>
       </div>
 
-      <div class="px-3 py-2 rounded-xl bg-neutral-50 border border-[#eceae6] text-xs flex items-center justify-between">
+      <div class="px-3 py-2 rounded-xl bg-neutral-50 border border-[#e5e8ec] text-xs flex items-center justify-between">
         <span class="text-neutral-500">선택 기간</span>
         <span id="modalSelectedRange" class="font-semibold text-neutral-900">전체 기간</span>
       </div>
@@ -237,14 +237,14 @@
         <button type="button" data-preset="all" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">전체</button>
         <button type="button" data-preset="7d" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">최근 7일</button>
         <button type="button" data-preset="30d" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">최근 30일</button>
-        <button type="button" data-close-modal="modalCalendar" class="ml-auto px-3.5 py-1 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#64081d]">적용</button>
+        <button type="button" data-close-modal="modalCalendar" class="ml-auto px-3.5 py-1 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#1e2b38]">적용</button>
       </div>
     </div>
   </div>
 
   <!-- Add Article Modal -->
   <div id="modalAddArticle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#eceae6] max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#e5e8ec] max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-bold text-neutral-900">새 HR·노무 기사 추가</h3>
         <button type="button" data-close-modal="modalAddArticle" class="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100">
@@ -254,26 +254,26 @@
       <form id="formAddArticle" class="space-y-3 text-sm">
         <div>
           <label class="block text-xs font-semibold text-neutral-700 mb-1">기사 제목 *</label>
-          <input id="inputTitle" type="text" required placeholder="예: 2027년 통상임금 실무 가이드" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+          <input id="inputTitle" type="text" required placeholder="예: 2027년 통상임금 실무 가이드" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-neutral-700 mb-1">언론사 / 출처 *</label>
-            <input id="inputSource" type="text" required placeholder="예: 매일노동뉴스" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+            <input id="inputSource" type="text" required placeholder="예: 매일노동뉴스" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-neutral-700 mb-1">기사 발행일 *</label>
-            <input id="inputDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+            <input id="inputDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-neutral-700 mb-1">스크랩·배포일 *</label>
-            <input id="inputScrapedDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+            <input id="inputScrapedDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-neutral-700 mb-1">카테고리 *</label>
-            <select id="inputCategory" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24] bg-white">
+            <select id="inputCategory" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50] bg-white">
               <option value="법령·제도">법령·제도</option>
               <option value="노무사건">노무사건</option>
               <option value="보상·근로시간">보상·근로시간</option>
@@ -285,20 +285,20 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-neutral-700 mb-1">주제 태그 (쉼표로 구분)</label>
-            <input id="inputTags" type="text" placeholder="예: 근로기준법, 임금체불" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+            <input id="inputTags" type="text" placeholder="예: 근로기준법, 임금체불" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-semibold text-neutral-700 mb-1">기사 원문 URL</label>
-          <input id="inputUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+          <input id="inputUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-neutral-700 mb-1">핵심 요약 *</label>
-          <textarea id="inputSummary" rows="3" required placeholder="실무에 미치는 영향과 핵심 내용을 요약하세요." class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]"></textarea>
+          <textarea id="inputSummary" rows="3" required placeholder="실무에 미치는 영향과 핵심 내용을 요약하세요." class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" data-close-modal="modalAddArticle" class="px-4 py-2 rounded-full text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-700">취소</button>
-          <button type="submit" class="px-4 py-2 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white">저장하기</button>
+          <button type="submit" class="px-4 py-2 rounded-full text-xs font-semibold brand-bg hover:bg-[#1e2b38] text-white">저장하기</button>
         </div>
       </form>
     </div>
@@ -306,7 +306,7 @@
 
   <!-- JSON Backup / Restore Modal -->
   <div id="modalData" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#eceae6] space-y-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#e5e8ec] space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-neutral-900">기사 데이터 JSON 백업 / 누적 불러오기</h3>
         <button type="button" data-close-modal="modalData" class="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100">
@@ -317,18 +317,18 @@
         새 날짜 JSON을 붙여넣어 불러오면 기존 기사를 유지한 채 중복 없이 누적됩니다. (`scrapedDate`가 없으면 오늘 날짜가 자동 지정됩니다.)
       </p>
       <div class="flex flex-wrap gap-2">
-        <button id="btnDownloadJson" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white">
+        <button id="btnDownloadJson" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold brand-bg hover:bg-[#1e2b38] text-white">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>JSON 파일 다운로드</span>
         </button>
-        <button id="btnResetDefaultData" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+        <button id="btnResetDefaultData" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span>초기 기사로 복원</span>
         </button>
       </div>
       <div>
         <label class="block text-xs font-semibold text-neutral-700 mb-1">JSON 붙여넣기 후 누적 추가</label>
-        <textarea id="jsonImportArea" rows="5" placeholder='[{"id": "...", "title": "...", ...}]' class="w-full px-3 py-2 rounded-xl border border-neutral-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]"></textarea>
+        <textarea id="jsonImportArea" rows="5" placeholder='[{"id": "...", "title": "...", ...}]' class="w-full px-3 py-2 rounded-xl border border-neutral-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/25 focus:border-[#2c3e50]"></textarea>
         <div class="flex justify-end mt-2">
           <button id="btnImportJson" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 hover:bg-black text-white">JSON 누적 적용</button>
         </div>
@@ -338,7 +338,7 @@
 
   <!-- GitHub Pages Deployment Guide Modal -->
   <div id="modalGithub" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#eceae6] space-y-3">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#e5e8ec] space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-neutral-900 flex items-center gap-2">
           <i data-lucide="github" class="w-4 h-4"></i>
@@ -354,7 +354,7 @@
         <li>매일 오전 7시(KST)마다 전일 07:00~당일 07:00 기사가 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">HR+</code> 등 오탐 제외 후 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">articles.json</code>에 누적됩니다.</li>
       </ol>
       <div class="flex justify-end pt-1">
-        <button type="button" data-close-modal="modalGithub" class="px-4 py-2 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#64081d]">확인</button>
+        <button type="button" data-close-modal="modalGithub" class="px-4 py-2 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#1e2b38]">확인</button>
       </div>
     </div>
   </div>
@@ -371,157 +371,427 @@
     const CATEGORIES = ['전체', '법령·제도', '노무사건', '보상·근로시간', '판례·분쟁', 'HR테크·AI', '조직·인재', '채용·시장'];
 
     const CATEGORY_META = {
-      '법령·제도': { badge: 'bg-violet-50 text-violet-700', num: 'text-violet-700' },
-      '노무사건': { badge: 'bg-orange-50 text-orange-700', num: 'text-orange-700' },
-      '보상·근로시간': { badge: 'bg-amber-50 text-amber-800', num: 'text-amber-700' },
-      '판례·분쟁': { badge: 'bg-rose-50 text-rose-700', num: 'text-[#8a0d2b]' },
-      'HR테크·AI': { badge: 'bg-sky-50 text-sky-700', num: 'text-sky-700' },
-      '조직·인재': { badge: 'bg-emerald-50 text-emerald-700', num: 'text-emerald-700' },
-      '채용·시장': { badge: 'bg-indigo-50 text-indigo-700', num: 'text-indigo-700' }
+      '법령·제도': { badge: 'bg-slate-100 text-slate-700', num: 'text-slate-600' },
+      '노무사건': { badge: 'bg-stone-100 text-stone-700', num: 'text-stone-600' },
+      '보상·근로시간': { badge: 'bg-sky-50 text-sky-800', num: 'text-sky-700' },
+      '판례·분쟁': { badge: 'bg-zinc-100 text-zinc-700', num: 'text-zinc-600' },
+      'HR테크·AI': { badge: 'bg-teal-50 text-teal-800', num: 'text-teal-700' },
+      '조직·인재': { badge: 'bg-indigo-50 text-indigo-800', num: 'text-indigo-700' },
+      '채용·시장': { badge: 'bg-emerald-50 text-emerald-800', num: 'text-emerald-700' }
     };
 
     const INITIAL_ARTICLES = [
       {
-        id: 'art-20261216-1',
-        title: "[단독] 與 의총서 나온 '정년연장 반대' 목소리...'청년 일자리 급감'",
-        source: '머니투데이',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: '법령·제도',
-        tags: ['정년연장', '청년일자리', '고령자고용'],
-        summary: '여당 의원총회에서 법정 정년연장 추진 시 청년 일자리 급감이 우려된다는 반대 의견이 제기되며 연내 정년연장 입법 논의의 변수로 부상함.',
-        url: 'https://www.mt.co.kr/politics/2026/12/15/2026121515110286683',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-1",
+            "title": "맞벌이 주말 부부 각각 월세 세액공제 받는다",
+            "source": "조선일보",
+            "date": "2026-12-17",
+            "scrapedDate": "2026-12-17",
+            "category": "법령·제도",
+            "tags": [
+                  "연말정산",
+                  "세액공제",
+                  "복리후생"
+            ],
+            "bullets": [
+                  "올해 귀속 연말정산부터 주소지가 다른 무주택 맞벌이 주말부부는 각각 월세 세액공제(부부 합산 연 1,000만 원 한도)를 받을 수 있고, 3자녀 이상 가구의 공제 대상 주택 면적 기준도 100㎡ 이하로 완화됨",
+                  "6세 이하 자녀 보육수당 비과세 한도가 자녀 1인당 월 20만 원으로 바뀌며, 9세 미만·초등 2학년 이하 자녀의 예체능 학원비 세액공제(15%)와 자녀 수에 따른 신용카드 소득공제 기본 한도(최대 100만 원)가 확대됨",
+                  "국세청은 중소기업 취업자 소득세 감면 대상자 34만 5,000명(전년 대비 +23만 5,000명)을 포함해 공제·감면 예상 근로자 82만 7,000명에게 카카오톡 맞춤형 안내를 발송했으며, 내년 1월 15일 '연말정산 간소화 서비스'(총 46종 자료)를 개통할 예정임"
+            ],
+            "summary": "올해 귀속 연말정산부터 주소지가 다른 무주택 맞벌이 주말부부는 각각 월세 세액공제(부부 합산 연 1,000만 원 한도)를 받을 수 있고, 3자녀 이상 가구의 공제 대상 주택 면적 기준도 100㎡ 이하로 완화됨.",
+            "url": "https://www.chosun.com/economy/economy_general/2026/12/17/TAOYQZML6FE7VNJHDNS3N3IFIY/",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261216-2',
-        title: '김영훈 노동부 장관 "DL이앤씨 심야소집, 직장 내 괴롭힘 소지"',
-        source: '파이낸셜포스트',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: '노무사건',
-        tags: ['직장내괴롭힘', '강제근로금지', '임금체불'],
-        summary: '고용노동부 장관이 DL그룹 오너의 심야 직원 소집 사태에 대해 직장 내 괴롭힘, 강제근로 금지 위반 및 임금체불 소지가 있다고 언급함.',
-        url: 'https://www.financialpost.co.kr/news/articleView.html?idxno=307070',
-        reviewed: false,
-        bookmarked: true,
-        memo: ''
+            "id": "art-20261217-2",
+            "title": "노동장관 \"정년연장 안 하면 미래세대 부담…임금체계 바꿔야\"",
+            "source": "뉴시스",
+            "date": "2026-12-17",
+            "scrapedDate": "2026-12-17",
+            "category": "법령·제도",
+            "tags": [
+                  "정년연장",
+                  "임금체계",
+                  "고용노동부"
+            ],
+            "bullets": [
+                  "김영훈 고용노동부 장관이 정년연장을 추진하지 않을 경우 미래세대의 부담이 커질 수 있다는 입장을 밝힘",
+                  "정년연장 논의의 핵심 전제 조건으로 연공 중심에서 벗어난 임금체계 개편 필요성을 강조함",
+                  "같은 날 손경식 한국경영자총협회(경총) 회장 역시 임금체계 개편 필요성을 제시하며 노사정 간 논의 쟁점이 부각됨"
+            ],
+            "summary": "고용노동부 장관과 경총 회장이 같은 날 정년연장 논의와 맞물린 임금체계 개편 필요성을 제시함.",
+            "url": "https://mobile.newsis.com/view/NISX20261217_0003912408",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261216-3',
-        title: "‘퇴직금 미지급 혐의’ 쿠팡CFS 전·현직 대표 1심 선고",
-        source: '조선비즈',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: '노무사건',
-        tags: ['퇴직금미지급', '일용직근로자', '취업규칙'],
-        summary: '일용직 근로자에게 주 15시간 미만 기간 발생 시 계속근로기간을 초기화하는 규정을 적용해 퇴직금을 미지급한 혐의로 기소된 쿠팡CFS 전·현직 대표의 1심 선고가 진행됨.',
-        url: 'https://biz.chosun.com/topics/law_firm/2026/12/16/BNAA4P2JTFGDLCAKXAHTSNU4QA/',
-        reviewed: false,
-        bookmarked: true,
-        memo: ''
+            "id": "art-20261217-3",
+            "title": "쿠팡CFS 전·현직 대표, 퇴직금 미지급 1심 무죄",
+            "source": "조선일보",
+            "date": "2026-12-17",
+            "scrapedDate": "2026-12-17",
+            "category": "노무사건",
+            "tags": [
+                  "퇴직금",
+                  "무죄",
+                  "계속근로"
+            ],
+            "bullets": [
+                  "서울중앙지법이 퇴직금 미지급 혐의로 기소된 쿠팡CFS 전·현직 대표에게 1심 무죄를 선고함",
+                  "다수 고용노동청이 해당 사안에 대해 계속근로 불인정 처분을 내렸던 점을 주요 판단 근거로 고려함",
+                  "법원은 이러한 행정청 판단 경위를 감안할 때 퇴직금 미지급에 상당한 이유가 있다고 인정함"
+            ],
+            "summary": "서울중앙지법이 퇴직금 미지급 혐의로 기소된 쿠팡CFS 전·현직 대표에게 1심 무죄를 선고함.",
+            "url": "https://www.chosun.com/national/court_law/2026/12/17/2SU3HWLBEBFNBCRCMJG5ABYH7Q/",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261216-4',
-        title: "'AI로 해고' 금지·근무시간 외 연락 거부 보장…EU 새 규정 추진",
-        source: '연합뉴스',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: 'HR테크·AI',
-        tags: ['AI해고금지', '연결되지않을권리', '재택근무'],
-        summary: 'EU가 AI에 의한 해고 금지, 근무시간 외 업무 연락 거부권 보장, 재택근무의 직장 범주 포함 등을 담은 새로운 노동 규정을 추진함.',
-        url: 'https://www.yna.co.kr/view/AKR20261216001900098',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-4",
+            "title": "직장 내 괴롭힘 5년새 3배 증가…회사 작을수록 많았다",
+            "source": "중앙일보",
+            "date": "2026-12-16",
+            "scrapedDate": "2026-12-17",
+            "category": "노무사건",
+            "tags": [
+                  "직장내괴롭힘",
+                  "예방교육",
+                  "노무사건"
+            ],
+            "bullets": [
+                  "직장 내 괴롭힘 신고 건수가 2020년 5,823건에서 지난해 1만 6,373건으로 5년 새 약 3배 급증했으며, 올해는 8월 기준 1만 3,848건이 접수됨",
+                  "사업장 규모에 따른 격차가 뚜렷해 예방교육 실시율은 300인 이상 기업이 85.2%인 반면 10인 미만 사업장은 52.7%에 그침",
+                  "신고 사건에 대한 조사·대응률 역시 300인 이상은 60.6%, 10인 미만은 27.9%로 소규모 사업장일수록 관리 사각지대가 큰 것으로 나타남"
+            ],
+            "summary": "직장 내 괴롭힘 신고가 5년 새 약 3배 증가했으며 소규모 사업장일수록 예방교육과 조사 대응률이 낮게 나타남.",
+            "url": "https://www.koreadaily.com/article/20261216071042579",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261216-5',
-        title: 'AI 노무관리 확산에 “노동권 보호 입법 필요”',
-        source: '매일노동뉴스',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: 'HR테크·AI',
-        tags: ['AI노무관리', '알고리즘인사', '인사평가'],
-        summary: '채용·평가 등 개인의 권리·의무에 중대한 영향을 미치는 영역에서 AI 노무관리가 확산됨에 따라 노동권 보호 입법이 필요하다는 의견이 제기됨.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238267',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-5",
+            "title": "삼성전자, DX부문 임원 600명 전원 내년 연봉 동결…흑자 전환 총력",
+            "source": "전자신문",
+            "date": "2026-12-16",
+            "scrapedDate": "2026-12-17",
+            "category": "보상·근로시간",
+            "tags": [
+                  "연봉동결",
+                  "임원인사",
+                  "평가·보상"
+            ],
+            "bullets": [
+                  "삼성전자가 2·3분기 연속 각 8,000억 원 규모의 영업손실을 기록한 DX부문 임원 600명 전원의 내년 연봉을 동결하기로 결정함",
+                  "이번 동결 조치는 개인 고과나 해외 영입 여부와 무관하게 전원에게 일괄 적용됨",
+                  "임원 승진자 규모도 61명으로 전년(92명) 대비 약 34% 축소되며 실적 회복 중심의 비상 경영 기조를 강화함"
+            ],
+            "summary": "삼성전자 DX부문이 임원 600명 전원의 내년 연봉을 일괄 동결하고 승진자 수도 전년 대비 34% 축소함.",
+            "url": "https://www.etnews.com/20261216000298",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261216-6',
-        title: '퇴직연금 중도인출 증가, 사유 1위는 주택구입',
-        source: '매일노동뉴스',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: '보상·근로시간',
-        tags: ['퇴직연금', '중도인출', '복리후생'],
-        summary: '퇴직연금 중도인출이 증가하는 가운데 사유 1위가 주택구입으로 나타나 사내 퇴직연금 운영 및 중도인출 요건 안내 점검이 필요함.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238269',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-6",
+            "title": "매달 받는 복지포인트도 임금인가요",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "scrapedDate": "2026-12-17",
+            "category": "보상·근로시간",
+            "tags": [
+                  "복지포인트",
+                  "통상임금",
+                  "대법원"
+            ],
+            "bullets": [
+                  "기업이 매달 지급하는 선택적 복지포인트의 임금성 판단 기준을 대법원 전원합의체 판례(2019.8.22. 선고 2016다48785) 중심으로 정리함",
+                  "사용 용도가 제한되고 타인 양도가 불가능하며 미사용 시 소멸되는 복지포인트는 근로기준법상 임금에 해당하지 않는다고 판단함",
+                  "이에 따라 통상임금·평균임금 산정 시 사내 복지포인트 운영 규정의 지급 요건과 사용 제한 조건을 구분해 점검할 필요가 있음"
+            ],
+            "summary": "대법원 전원합의체 판결 기준으로 사용 용도 제한·양도 불가 복지포인트의 임금성 부정 법리를 정리함.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238228",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261216-7',
-        title: '[속보] 11월 취업자 9만4000명 증가… 청년 취업자 49개월째 감소',
-        source: '조선비즈',
-        date: '2026-12-16',
-        scrapedDate: '2026-12-16',
-        category: '채용·시장',
-        tags: ['고용동향', '청년고용', '채용시장'],
-        summary: '11월 취업자 증가 폭이 9만 4,000명으로 4개월 만에 10만 명을 밑돌았으며, 청년 취업자 수는 49개월 연속 감소세를 기록함.',
-        url: 'https://biz.chosun.com/policy/policy_sub/2026/12/16/3PJDCXRLP5H5RNXSA43XJSEK4A/',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-7",
+            "title": "1987년생도 희망퇴직…은행권 인력 재편 속도",
+            "source": "서울경제",
+            "date": "2026-12-17",
+            "scrapedDate": "2026-12-17",
+            "category": "조직·인재",
+            "tags": [
+                  "희망퇴직",
+                  "인력재편",
+                  "금융권"
+            ],
+            "bullets": [
+                  "신한은행이 희망퇴직 대상 연령을 만 39세(1987년생)까지 확대하며 은행권 인력 재편 속도가 빨라지고 있음",
+                  "40대 희망퇴직자에게는 3년치 이상의 특별퇴직금을 지급하는 조건이 제시됨",
+                  "디지털 전환 및 점포 축소 흐름 속에서 금융권의 희망퇴직 대상 저연령화 추세가 뚜렷해짐"
+            ],
+            "summary": "신한은행이 만 39세(1987년생)까지 희망퇴직 대상을 확대하며 은행권 인력 재편이 가속화됨.",
+            "url": "https://www.sedaily.com/article/20127538",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261215-1',
-        title: '건설현장 일용직도 휴일·연차수당 보장…법 개정안 발의',
-        source: '뉴시스',
-        date: '2026-12-15',
-        scrapedDate: '2026-12-15',
-        category: '법령·제도',
-        tags: ['근로기준법', '연차수당', '일용직'],
-        summary: '내년도 건설현장 임금구분지급제 시행을 앞두고 건설 일용직의 유급휴일·연차수당을 도급금액 산출내역서에 별도 계상해 실질 보장하는 법 개정안이 발의됨.',
-        url: 'https://www.newsis.com/view/NISX20261214_0003908582?pc_view=1',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-8",
+            "title": "우아한형제들, 내년부터 '배민'으로 사명 바꾼다",
+            "source": "한국경제",
+            "date": "2026-12-16",
+            "scrapedDate": "2026-12-17",
+            "category": "조직·인재",
+            "tags": [
+                  "조직개편",
+                  "사명변경",
+                  "브랜드"
+            ],
+            "bullets": [
+                  "우아한형제들이 2027년 1월부터 사명을 '배민(Baemin Corp.)'으로 변경하기로 결정함",
+                  "물류·배달 자회사 우아한청년들의 사명 역시 '배민커넥트'로 함께 바뀔 예정임",
+                  "서비스 브랜드와 법인명을 일치시켜 대외 인지도 제고 및 조직 정체성 통합을 추진하는 조치로 풀이됨"
+            ],
+            "summary": "우아한형제들이 2027년 1월 사명을 '배민'으로 변경하고 우아한청년들은 '배민커넥트'로 바꿀 예정임.",
+            "url": "https://www.hankyung.com/article/2026121645591",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261215-2',
-        title: '“반도체 성과급 막겠다” 법적 대응 예고… 내년 임단협 앞둔 삼성전자',
-        source: '조선일보',
-        date: '2026-12-15',
-        scrapedDate: '2026-12-15',
-        category: '보상·근로시간',
-        tags: ['성과급', '임단협', '노사관계'],
-        summary: '내년 임금·단체협약 교섭을 앞두고 교섭 창구 단일화 협의가 시작된 가운데, 반도체 성과급 산정·지급 방식을 둘러싼 노조의 법적 대응 예고로 갈등이 고조됨.',
-        url: 'https://www.chosun.com/economy/tech_it/2026/12/15/WC7JWFJ6VZF2NNEL7S6EKEUBSY/',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-9",
+            "title": "억대 연봉 내걸고 '인력 빼가기'…판 키우는 삼성의 걸림돌",
+            "source": "한국경제",
+            "date": "2026-12-17",
+            "scrapedDate": "2026-12-17",
+            "category": "채용·시장",
+            "tags": [
+                  "반도체",
+                  "인재유출",
+                  "채용시장"
+            ],
+            "bullets": [
+                  "삼성전자가 미국 텍사스 반도체 투자를 기존 대비 3.6배 확대한 총 1,330억 달러 규모로 키우는 가운데 현지 인력 확보 경쟁이 치열해짐",
+                  "경쟁사들이 억대 연봉을 제시하며 핵심 인재 스카우트에 나서면서 삼성의 대규모 투자 추진에 걸림돌로 작용하고 있음",
+                  "글로벌 반도체 인재 수급 경쟁이 격화되며 핵심 기술 인력 유지와 보상 경쟁력이 주요 과제로 부각됨"
+            ],
+            "summary": "미 텍사스 반도체 투자 3.6배 확대 속에서 경쟁사의 억대 연봉 인력 빼가기가 삼성의 과제로 부상함.",
+            "url": "https://www.hankyung.com/article/202612174959i",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       },
       {
-        id: 'art-20261214-1',
-        title: '[단독] 크린토피아 세탁공장 여성만 저임금, 법원 “성차별”',
-        source: '매일노동뉴스',
-        date: '2026-12-14',
-        scrapedDate: '2026-12-14',
-        category: '판례·분쟁',
-        tags: ['남녀고용평등법', '임금차별', '통상임금'],
-        summary: '법원은 세탁공장 여성노동자에게 남성 설비배송 직군보다 낮은 기본급 급여표를 적용한 것은 남녀고용평등법상 성차별이라며 노동위 시정명령을 유지함.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238218',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+            "id": "art-20261217-10",
+            "title": "청년 일자리·임금 격차 해법 찾는다…AI 전환·원하청 교섭 과제",
+            "source": "머니투데이",
+            "date": "2026-12-17",
+            "scrapedDate": "2026-12-17",
+            "category": "채용·시장",
+            "tags": [
+                  "청년고용",
+                  "임금격차",
+                  "AI전환"
+            ],
+            "bullets": [
+                  "고용노동부가 국책연구기관장 및 학계와 정책 논의 자리를 마련해 청년 일자리 감소와 임금 격차 해소 방안을 모색함",
+                  "산업 전반의 AI 전환에 따른 직무 변화와 노동시장 이중구조 완화가 핵심 의제로 다뤄짐",
+                  "원하청 교섭 구조 개선 등 중장기 노동시장 정책 과제를 중심으로 논의가 진행됨"
+            ],
+            "summary": "고용노동부가 국책연구기관·학계와 함께 AI 전환 및 원하청 교섭 등 청년 일자리·임금 격차 해법을 논의함.",
+            "url": "https://www.mt.co.kr/economy/2026/12/17/2026121708345297897",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-1",
+            "title": "[단독] 크린토피아 세탁공장 여성만 저임금, 법원 “성차별”",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "category": "판례·분쟁",
+            "tags": [
+                  "남녀고용평등법",
+                  "동일가치노동",
+                  "임금차별",
+                  "통상임금"
+            ],
+            "summary": "법원은 세탁공장 여성노동자에게 남성 설비배송 직군보다 낮은 기본급 급여표를 적용해 수당·상여금·통상임금 차이를 초래한 것은 남녀고용평등법상 성차별이라며 노동위 시정명령을 유지함.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238218",
+            "reviewed": false,
+            "bookmarked": true,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-2",
+            "title": "[단독-최대 800만원 삭감] 도로공사 현장지원직의 서러운 임금피크제",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "category": "보상·근로시간",
+            "tags": [
+                  "임금피크제",
+                  "무기계약직",
+                  "저임금",
+                  "기본급"
+            ],
+            "summary": "한국도로공사가 저임금 무기계약직인 현장지원직 250여 명에게도 임금피크제를 적용해 기본급 20%를 삭감(연 최대 796만 원 감소)한 사실이 확인돼 정부 저임금 적용 제외 권고 위반 논란이 제기됨.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238221",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-3",
+            "title": "내년 교섭의제 ‘AI 도입시 노조 참여권’ 뜰까",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "category": "HR테크·AI",
+            "tags": [
+                  "AI도입",
+                  "노사교섭",
+                  "단체협약",
+                  "노란봉투법"
+            ],
+            "summary": "AI 확산과 산업구조 재편에 따라 2027년 노사 교섭에서 신기술·AI 도입 시 노조의 사전 참여권과 고용·직무전환 합의가 핵심 의제로 부상할 전망.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238230",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-4",
+            "title": "내가 가르친 AI가 내 자리에 앉는다면",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "category": "HR테크·AI",
+            "tags": [
+                  "AI학습데이터",
+                  "암묵지",
+                  "고용보장",
+                  "직무전환"
+            ],
+            "summary": "근로자의 업무 기록과 숙련 암묵지가 AI 학습 데이터로 활용되는 가운데, 데이터 제공 동의·이익 배분(직무발명 원리 준용)·고용보장 기준을 단체협약과 법제도로 정립해야 한다는 지적.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238235",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-5",
+            "title": "‘월급 500만원’ 넘으면 더 불안…직장인 3명 중 1명, 구조조정 불안",
+            "source": "머니투데이",
+            "date": "2026-12-14",
+            "category": "조직·인재",
+            "tags": [
+                  "구조조정",
+                  "경영상해고",
+                  "고용불안",
+                  "근로자대표"
+            ],
+            "summary": "직장인 3명 중 1명이 구조조정 불안을 느끼고 있으며, 절반 이상(51.4%)이 경영상 해고 요건 강화 및 노조·근로자대표 사전 협의·동의 의무화가 필요하다고 응답함.",
+            "url": "https://www.mt.co.kr/society/2026/12/14/2026121408034452776",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-6",
+            "title": "직장인 5명 중 1명 “회사서 구조조정 추진 중”",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "category": "채용·시장",
+            "tags": [
+                  "구조조정",
+                  "희망퇴직",
+                  "인력감축",
+                  "고용동향"
+            ],
+            "summary": "국내 직장인 5명 중 1명이 현재 소속 회사에서 구조조정이 추진 중이라고 응답하며 연말 인력 운영 및 고용안정 이슈가 확대되고 있음.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238223",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-7",
+            "title": "3연임 양경수 민주노총 위원장, 사회적 대화 재추진 공식화",
+            "source": "매일노동뉴스",
+            "date": "2026-12-14",
+            "category": "판례·분쟁",
+            "tags": [
+                  "민주노총",
+                  "사회적대화",
+                  "정년연장",
+                  "노사관계"
+            ],
+            "summary": "직선제 첫 3선에 성공한 양경수 민주노총 위원장이 대의원대회를 거쳐 사회적 교섭 재추진을 공식화하며, 정년연장과 청년 일자리 분리 대응 기조를 밝힘.",
+            "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238220",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-8",
+            "title": "[알쏭달쏭 노무상식] 휴직자 조기 복직에 따른 대체인력 중도 해지 가능할까?",
+            "source": "국토매일",
+            "date": "2026-12-14",
+            "category": "법령·제도",
+            "tags": [
+                  "대체인력",
+                  "기간제근로자",
+                  "조기복직",
+                  "근로계약"
+            ],
+            "summary": "휴직자의 조기 복직만을 사유로 기간제 대체인력의 근로계약을 만료 전 일방 해지할 수 없으며, 당사자 합의 등 별도 사정이 없는 한 약정 기간까지 유지해야 함.",
+            "url": "http://www.pmnews.co.kr/125049",
+            "reviewed": false,
+            "bookmarked": true,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-9",
+            "title": "73년만에 '노동감독관 직무집행법' 제정…'직무·권한 체계화'",
+            "source": "구미뉴스",
+            "date": "2026-12-14",
+            "category": "법령·제도",
+            "tags": [
+                  "노동감독관",
+                  "30인미만사업장",
+                  "예방감독",
+                  "산업안전"
+            ],
+            "summary": "근로감독관에서 노동감독관으로 명칭을 변경하고 서울·경기 등 5개 지자체 지방노동감독관 30명이 30인 미만 사업장 332곳을 대상으로 예방 중심 감독에 착수함.",
+            "url": "https://www.guminews.net/news/articleView.html?idxno=18100",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
+      },
+      {
+            "id": "art-20261214-10",
+            "title": "위험성평가의 길잡이, 사업장 안내서 배포 (12월 14일 배포)",
+            "source": "고용노동부 보도자료",
+            "date": "2026-12-14",
+            "category": "법령·제도",
+            "tags": [
+                  "위험성평가",
+                  "산업안전보건",
+                  "노동자대표",
+                  "과태료"
+            ],
+            "summary": "고용노동부와 안전보건공단이 12월 14일 노동자대표 참여 의무 신설과 내년 과태료 적용 대비 체크포인트를 담은 2027 제도 개편 반영 위험성평가 안내서를 전면 개정 배포함.",
+            "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20395",
+            "reviewed": false,
+            "bookmarked": false,
+            "memo": ""
       }
-    ];
+];
 
     function fmtDate(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -553,6 +823,39 @@
       return (a && (a.scrapedDate || a.date)) || getTodayStr();
     }
 
+    function getArticleBullets(a) {
+      if (Array.isArray(a.bullets) && a.bullets.length > 0) {
+        return a.bullets.filter(Boolean).slice(0, 4);
+      }
+      const raw = String(a.summary || '').trim();
+      if (!raw) return [];
+      // Remove old boilerplate prefix if present
+      const cleaned = raw.replace(/^\[[^\]]+\s*(취합|스크랩)\]\s*/, '').trim();
+      const parts = cleaned
+        .split(/(?:\n+|(?<=[다요음함됨임\.])\s+(?=[가-힣A-Za-z0-9"'「『]))/)
+        .map((p) => p.replace(/^[•\-\*]\s*/, '').trim())
+        .filter((p) => p.length > 4);
+      return (parts.length > 0 ? parts : [cleaned]).slice(0, 4);
+    }
+
+    function normalizeTitleTokens(title) {
+      return String(title || '')
+        .toLowerCase()
+        .replace(/[^가-힣a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2);
+    }
+
+    function isSimilarTitle(t1, t2) {
+      const a = new Set(normalizeTitleTokens(t1));
+      const b = new Set(normalizeTitleTokens(t2));
+      if (a.size === 0 || b.size === 0) return false;
+      let inter = 0;
+      a.forEach((w) => { if (b.has(w)) inter += 1; });
+      const union = a.size + b.size - inter;
+      return union > 0 && (inter / union) >= 0.45;
+    }
+
     function getSourceDomain(source) {
       return String(source || '').trim();
     }
@@ -579,7 +882,7 @@
       viewMode: 'list',
       onlyUnreviewed: false,
       onlyBookmarked: false,
-      expandedIds: new Set()
+      expandedIds: new Set(['art-20261217-1'])
     };
 
     function loadArticles() {
@@ -661,14 +964,14 @@
         let cardCls = hasArticle
           ? 'bg-neutral-100/80 text-neutral-900 hover:bg-neutral-200/70'
           : 'bg-neutral-50 text-neutral-400 hover:bg-neutral-100';
-        let dotCls = hasArticle ? 'bg-[#7c0a24]' : 'bg-transparent';
+        let dotCls = hasArticle ? 'bg-[#2c3e50]' : 'bg-transparent';
 
         if (isSingle) {
           cardCls = 'brand-bg text-white shadow-sm';
           dotCls = hasArticle ? 'bg-white' : 'bg-transparent';
         } else if (inRange) {
-          cardCls = 'bg-[#fdf2f4] text-[#7c0a24] border border-[#ecc4cc]';
-          dotCls = hasArticle ? 'bg-[#7c0a24]' : 'bg-transparent';
+          cardCls = 'bg-[#f4f6f9] text-[#2c3e50] border border-[#cbd5e1]';
+          dotCls = hasArticle ? 'bg-[#2c3e50]' : 'bg-transparent';
         }
 
         cells.push(`
@@ -715,7 +1018,7 @@
         const active = state.selectedCategory === cat;
         const cls = active
           ? 'bg-neutral-900 text-white border-neutral-900'
-          : 'bg-white text-neutral-800 border-[#e5e3df] hover:border-neutral-400';
+          : 'bg-white text-neutral-800 border-[#dde1e7] hover:border-neutral-400';
         const cntCls = active ? 'text-neutral-300' : 'text-neutral-400';
         const showCount = cat !== '전체' && counts[cat] > 0;
         return `
@@ -746,7 +1049,7 @@
       cloud.innerHTML = sorted.map(([tag]) => {
         const active = state.selectedTag === tag;
         const cls = active
-          ? 'brand-bg text-white border-[#7c0a24]'
+          ? 'brand-bg text-white border-[#2c3e50]'
           : 'bg-neutral-100/90 hover:bg-neutral-200/70 text-neutral-700 border-transparent';
         return `
           <button type="button" data-tag="${escapeHtml(tag)}" class="tag-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${cls}">
@@ -776,10 +1079,10 @@
 
         let cls = 'hover:bg-neutral-100 text-neutral-700';
         if (isEdge) cls = 'brand-bg text-white font-bold';
-        else if (inRange) cls = 'bg-[#fdf2f4] text-[#7c0a24] font-semibold';
+        else if (inRange) cls = 'bg-[#f4f6f9] text-[#2c3e50] font-semibold';
 
         const dot = hasArticle
-          ? `<span class="w-1 h-1 rounded-full ${isEdge ? 'bg-white' : 'bg-[#7c0a24]'}"></span>`
+          ? `<span class="w-1 h-1 rounded-full ${isEdge ? 'bg-white' : 'bg-[#2c3e50]'}"></span>`
           : '<span class="w-1 h-1"></span>';
 
         cells.push(`
@@ -810,7 +1113,7 @@
       bar.classList.remove('hidden');
       bar.classList.add('flex');
       chips.innerHTML = items.map((it) => `
-        <button type="button" data-clear-action="${it.act}" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#e5e3df] text-neutral-700 hover:bg-neutral-100">
+        <button type="button" data-clear-action="${it.act}" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#dde1e7] text-neutral-700 hover:bg-neutral-100">
           <span>${escapeHtml(it.label)}</span>
           <i data-lucide="x" class="w-3 h-3"></i>
         </button>
@@ -830,7 +1133,7 @@
       `).join('');
 
       return `
-        <article class="bg-white rounded-2xl border ${a.reviewed ? 'border-emerald-200/80' : 'border-[#eceae6]'} shadow-[0_1px_2px_rgba(0,0,0,0.025)] overflow-hidden transition">
+        <article class="bg-white rounded-2xl border ${expanded ? 'border-[#2c3e50] shadow-[0_2px_10px_rgba(44,62,80,0.08)]' : (a.reviewed ? 'border-emerald-200/80' : 'border-[#e5e8ec]')} shadow-[0_1px_2px_rgba(0,0,0,0.025)] overflow-hidden transition">
           <!-- Compact Scannable Header Row -->
           <button type="button" data-toggle-expand="${escapeHtml(a.id)}" class="w-full text-left px-4 py-3.5 sm:px-5 sm:py-4 flex items-start gap-3.5 hover:bg-neutral-50/70 transition">
             <span class="text-lg sm:text-xl font-extrabold leading-none pt-0.5 shrink-0 ${meta.num}">${numStr}</span>
@@ -849,10 +1152,17 @@
 
           <!-- Expanded Detail Body -->
           ${expanded ? `
-            <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-neutral-100 bg-neutral-50/40 space-y-3">
-              <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">${escapeHtml(a.summary)}</p>
+            <div class="px-4 sm:px-5 pb-4 pt-0 space-y-3.5">
+              <ul class="pl-8 sm:pl-10 pr-1 space-y-2.5 text-[13px] sm:text-[14px] text-neutral-800 leading-[1.65] break-keep">
+                ${getArticleBullets(a).map((b) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full brand-bg mt-[0.58em] shrink-0"></span>
+                    <span>${escapeHtml(b)}</span>
+                  </li>
+                `).join('')}
+              </ul>
 
-              <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-500">
+              <div class="pt-3 border-t border-neutral-100 flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-500">
                 <span class="px-2 py-0.5 rounded bg-white border border-neutral-200">스크랩·배포일: <strong class="text-neutral-800">${escapeHtml(sd)}</strong></span>
                 ${a.date ? `<span class="px-2 py-0.5 rounded bg-white border border-neutral-200">원문 발행일: ${escapeHtml(a.date)}</span>` : ''}
               </div>
@@ -860,13 +1170,13 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 ${tagsHtml}
                 <form data-add-tag-form="${escapeHtml(a.id)}" class="inline-flex items-center">
-                  <input type="text" placeholder="+ 태그 추가" class="w-24 focus:w-32 transition-all px-2 py-0.5 text-[11px] rounded-md border border-dashed border-neutral-300 focus:border-[#7c0a24] focus:outline-none bg-white" />
+                  <input type="text" placeholder="+ 태그 추가" class="w-24 focus:w-32 transition-all px-2 py-0.5 text-[11px] rounded-md border border-dashed border-neutral-300 focus:border-[#2c3e50] focus:outline-none bg-white" />
                 </form>
               </div>
 
               <div class="flex items-center gap-2 pt-1">
                 <i data-lucide="pen-line" class="w-3.5 h-3.5 text-neutral-400 shrink-0"></i>
-                <input type="text" data-memo-id="${escapeHtml(a.id)}" value="${escapeHtml(a.memo || '')}" placeholder="실무 메모 / 사내 규정 점검 포인트..." class="flex-1 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-neutral-200 focus:border-[#7c0a24] focus:outline-none text-neutral-800" />
+                <input type="text" data-memo-id="${escapeHtml(a.id)}" value="${escapeHtml(a.memo || '')}" placeholder="실무 메모 / 사내 규정 점검 포인트..." class="flex-1 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-neutral-200 focus:border-[#2c3e50] focus:outline-none text-neutral-800" />
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -880,7 +1190,7 @@
                     <span>중요</span>
                   </button>
                 </div>
-                ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white transition"><span>원문 기사 보기</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+                ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold brand-bg hover:bg-[#1e2b38] text-white transition"><span>원문 기사 보기</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
               </div>
             </div>
           ` : ''}
@@ -892,10 +1202,10 @@
       const container = document.getElementById('articlesContainer');
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#eceae6] p-10 text-center">
+          <div class="bg-white rounded-2xl border border-[#e5e8ec] p-10 text-center">
             <p class="text-sm font-bold text-neutral-700">선택한 조건에 해당하는 스크랩 기사가 없습니다.</p>
             <p class="text-xs text-neutral-500 mt-1">다른 날짜(점 표시)를 누르거나 필터를 초기화해 보세요.</p>
-            <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#64081d]">전체 기사 보기</button>
+            <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#1e2b38]">전체 기사 보기</button>
           </div>
         `;
         return;
@@ -914,7 +1224,7 @@
               <div class="flex items-center gap-2 px-0.5 pt-1">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${meta.badge}">${escapeHtml(cat)}</span>
                 <span class="text-xs font-medium text-neutral-400">${list.length}건</span>
-                <div class="flex-1 h-px bg-[#e9e7e4]"></div>
+                <div class="flex-1 h-px bg-[#e5e8ec]"></div>
               </div>
               <div class="space-y-2">
                 ${list.map((a, i) => buildArticleCardHtml(a, i)).join('')}
@@ -939,11 +1249,11 @@
 
       document.getElementById('btnToggleUnreviewed').className = state.onlyUnreviewed
         ? 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-neutral-900 bg-neutral-900 text-white transition'
-        : 'px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition';
+        : 'px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#dde1e7] bg-white text-neutral-600 hover:bg-neutral-50 transition';
 
       document.getElementById('btnToggleBookmarked').className = state.onlyBookmarked
         ? 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-amber-500 bg-amber-50 text-amber-800 transition'
-        : 'px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition';
+        : 'px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#dde1e7] bg-white text-neutral-600 hover:bg-neutral-50 transition';
 
       const btnList = document.getElementById('btnViewList');
       const btnGrouped = document.getElementById('btnViewGrouped');
@@ -1288,7 +1598,7 @@
       const lines = [`# HR·노무 Issue Brief (${getPeriodTitle()}, ${list.length}건)`];
       list.forEach((a, i) => {
         lines.push(`\n${String(i + 1).padStart(2, '0')}. [${a.category}] ${a.title} (${a.source}, 배포 ${getScrapedDate(a)})`);
-        lines.push(`   - ${a.summary}`);
+        getArticleBullets(a).forEach((b) => lines.push(`   • ${b}`));
         if (a.memo && a.memo.trim()) lines.push(`   - 메모: ${a.memo.trim()}`);
         if (a.url) lines.push(`   - ${a.url}`);
       });
@@ -1330,7 +1640,8 @@
         const incoming = [];
         parsed.forEach((item) => {
           const key = item.url ? item.url.trim() : `${item.date}|${item.title}`;
-          if (!existingKeys.has(key)) {
+          const dupTitle = [...state.articles, ...incoming].some((ex) => isSimilarTitle(ex.title, item.title));
+          if (!existingKeys.has(key) && !dupTitle) {
             existingKeys.add(key);
             incoming.push({
               reviewed: false,
@@ -1408,14 +1719,17 @@
         state.articles = loadArticles();
       }
 
-      // 기본 주간 스트립을 가장 최신 스크랩일이 속한 주로 맞춤
-      const dates = state.articles.map((a) => getScrapedDate(a)).sort();
-      if (dates.length > 0) {
-        const latest = parseDateLocal(dates[dates.length - 1]);
-        state.weekStart = getMonday(latest);
-        state.calendarYear = latest.getFullYear();
-        state.calendarMonth = latest.getMonth();
-      }
+      // 접속한 날(오늘) 일자·요일 기준으로 배포된 기사가 먼저 보이도록 설정
+      const today = new Date();
+      const todayStr = fmtDate(today);
+      state.dateRange = { start: todayStr, end: todayStr };
+      state.weekStart = getMonday(today);
+      state.calendarYear = today.getFullYear();
+      state.calendarMonth = today.getMonth();
+
+      // 오늘 배포된 첫 번째 기사를 기본 펼침 처리
+      const todayArts = state.articles.filter((a) => getScrapedDate(a) === todayStr);
+      state.expandedIds = todayArts.length > 0 ? new Set([todayArts[0].id]) : new Set();
 
       renderAll();
     }
