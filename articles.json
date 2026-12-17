@@ -16,11 +16,14 @@
       "6세 이하 자녀 보육수당 비과세 한도가 자녀 1인당 월 20만 원으로 바뀌며, 9세 미만·초등 2학년 이하 자녀의 예체능 학원비 세액공제(15%)와 자녀 수에 따른 신용카드 소득공제 기본 한도(최대 100만 원)가 확대됨",
       "국세청은 중소기업 취업자 소득세 감면 대상자 34만 5,000명(전년 대비 +23만 5,000명)을 포함해 공제·감면 예상 근로자 82만 7,000명에게 카카오톡 맞춤형 안내를 발송했으며, 내년 1월 15일 '연말정산 간소화 서비스'(총 46종 자료)를 개통할 예정임"
     ],
-    "summary": "올해 귀속 연말정산부터 주소지가 다른 무주택 맞벌이 주말부부는 각각 월세 세액공제(부부 합산 연 1,000만 원 한도)를 받을 수 있고, 3자녀 이상 가구의 공제 대상 주택 면적 기준도 100㎡ 이하로 완화됨.",
+    "summary": "올해 귀속 연말정산부터 맞벌이 주말부부 각각 월세 세액공제 및 보육수당·예체능 학원비·신용카드 공제 한도가 확대됨.",
     "url": "https://www.chosun.com/economy/economy_general/2026/12/17/TAOYQZML6FE7VNJHDNS3N3IFIY/",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
     "id": "art-20261217-2",
@@ -43,7 +46,10 @@
     "url": "https://mobile.newsis.com/view/NISX20261217_0003912408",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
     "id": "art-20261217-3",
@@ -66,266 +72,10 @@
     "url": "https://www.chosun.com/national/court_law/2026/12/17/2SU3HWLBEBFNBCRCMJG5ABYH7Q/",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-7",
-    "title": "1987년생도 희망퇴직…은행권 인력 재편 속도",
-    "source": "서울경제",
-    "date": "2026-12-17",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "희망퇴직",
-      "인력재편",
-      "금융권"
-    ],
-    "bullets": [
-      "신한은행이 희망퇴직 대상 연령을 만 39세(1987년생)까지 확대하며 은행권 인력 재편 속도가 빨라지고 있음",
-      "40대 희망퇴직자에게는 3년치 이상의 특별퇴직금을 지급하는 조건이 제시됨",
-      "디지털 전환 및 점포 축소 흐름 속에서 금융권의 희망퇴직 대상 저연령화 추세가 뚜렷해짐"
-    ],
-    "summary": "신한은행이 만 39세(1987년생)까지 희망퇴직 대상을 확대하며 은행권 인력 재편이 가속화됨.",
-    "url": "https://www.sedaily.com/article/20127538",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-9",
-    "title": "억대 연봉 내걸고 '인력 빼가기'…판 키우는 삼성의 걸림돌",
-    "source": "한국경제",
-    "date": "2026-12-17",
-    "scrapedDate": "2026-12-17",
-    "category": "채용·시장",
-    "tags": [
-      "반도체",
-      "인재유출",
-      "채용시장"
-    ],
-    "bullets": [
-      "삼성전자가 미국 텍사스 반도체 투자를 기존 대비 3.6배 확대한 총 1,330억 달러 규모로 키우는 가운데 현지 인력 확보 경쟁이 치열해짐",
-      "경쟁사들이 억대 연봉을 제시하며 핵심 인재 스카우트에 나서면서 삼성의 대규모 투자 추진에 걸림돌로 작용하고 있음",
-      "글로벌 반도체 인재 수급 경쟁이 격화되며 핵심 기술 인력 유지와 보상 경쟁력이 주요 과제로 부각됨"
-    ],
-    "summary": "미 텍사스 반도체 투자 3.6배 확대 속에서 경쟁사의 억대 연봉 인력 빼가기가 삼성의 과제로 부상함.",
-    "url": "https://www.hankyung.com/article/202612174959i",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-10",
-    "title": "청년 일자리·임금 격차 해법 찾는다…AI 전환·원하청 교섭 과제",
-    "source": "머니투데이",
-    "date": "2026-12-17",
-    "scrapedDate": "2026-12-17",
-    "category": "채용·시장",
-    "tags": [
-      "청년고용",
-      "임금격차",
-      "AI전환"
-    ],
-    "bullets": [
-      "고용노동부가 국책연구기관장 및 학계와 정책 논의 자리를 마련해 청년 일자리 감소와 임금 격차 해소 방안을 모색함",
-      "산업 전반의 AI 전환에 따른 직무 변화와 노동시장 이중구조 완화가 핵심 의제로 다뤄짐",
-      "원하청 교섭 구조 개선 등 중장기 노동시장 정책 과제를 중심으로 논의가 진행됨"
-    ],
-    "summary": "고용노동부가 국책연구기관·학계와 함께 AI 전환 및 원하청 교섭 등 청년 일자리·임금 격차 해법을 논의함.",
-    "url": "https://www.mt.co.kr/economy/2026/12/17/2026121708345297897",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-1",
-    "title": "노동부 장관 “정년연장 대상 11만명…청년 채용 줄지 않게 지원”",
-    "source": "서울경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "정년"
-    ],
-    "summary": "노동부 장관 “정년연장 대상 11만명…청년 채용 줄지 않게 지원” 서울경제",
-    "bullets": [
-      "노동부 장관 “정년연장 대상 11만명…청년 채용 줄지 않게 지원” 서울경제"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE92ZGo0YUFiQkNLbmNLZ0lDNFRRZ1NJVXJmYnJocDIzMHMyQ3dnVjE1QVV3cV9Gbi1ITVR1Q3lUN3pmOUhaRkxaak5aRTlEV0NxVWE00gFTQVVfeXFMT3ZkajRhQWJCQ0tuY0tnSUM0VFFnU0lVcmZicmhwMjMwczJDd2dWMTVBVXdxX0ZuLUhNVHVDeVQ3emY5SFpGTFpqTlpFOURXQ3FVYTQ?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-2",
-    "title": "신한은행, 근속 15년 이상 희망퇴직 시행 … 만 39세도 대상 포함",
-    "source": "뉴데일리 경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "희망퇴직"
-    ],
-    "summary": "신한은행, 근속 15년 이상 희망퇴직 시행 … 만 39세도 대상 포함 (뉴데일리 경제, 2026-12-16 보도)",
-    "bullets": [
-      "신한은행, 근속 15년 이상 희망퇴직 시행 … 만 39세도 대상 포함 (뉴데일리 경제, 2026-12-16 보도)"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mbjNVME9oSWFSbHVFeFZTc0ZheEJlejdTQUdCVEprLWJsa2thbVdueWxDeTB2bmQ0Yi15YW5fbEdvdEFuaUgwSUJVaGRhRy1mem9ZWUVYamZlZXQwOFJvNHM0N3FSbUdxbE91VnRqSlBnMUJPdjhfQUpLTdIBgAFBVV95cUxQT3dPQ28yTmUycHBidXByYkNOYkNNY2diTTl0N1FnT2xieXNRbEVLQUpvTkpVR0pIMW53dWdJeEdfb0pBWlp4bTlNdThBaHNjVzVBVzNEVkR3TE5BSWdDTUdka2Y3RGxJUHluMzZ4Vy1VNXVpMWs4QUJBb2pKUnVVdg?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-3",
-    "title": "노동장관 \"정년연장 대상 11만명 추정…신입채용 줄지 않도록 지원\"",
-    "source": "파이낸셜뉴스",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "정년"
-    ],
-    "summary": "노동장관 \"정년연장 대상 11만명 추정…신입채용 줄지 않도록 지원\" 파이낸셜뉴스",
-    "bullets": [
-      "노동장관 \"정년연장 대상 11만명 추정…신입채용 줄지 않도록 지원\" 파이낸셜뉴스"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tcExTMVRiUWRiWWp0S1l1YUJwems2THc2U2FBSndYTXU0U0Q1YkJ5eHJlRUt5WURYTUxmWjZvY2xpZFpSNGdZbEZrdmRoZml1azRWcGlXWldEdw?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-4",
-    "title": "노동장관 \"정년연장, 청년 일자리 충돌…공공 채용 감소 없게 지원\"",
-    "source": "머니투데이",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "정년"
-    ],
-    "summary": "노동장관 \"정년연장, 청년 일자리 충돌…공공 채용 감소 없게 지원\" 머니투데이",
-    "bullets": [
-      "노동장관 \"정년연장, 청년 일자리 충돌…공공 채용 감소 없게 지원\" 머니투데이"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5RelpCTC1XMnJZR1Z5MWVmVVJVV2l6Tk5OM2Z6Yjh6d2hmUklrVzVneTVaYXZXdEpLWm9jN1BUb2U2SzBxeHhpOElsLU5NMk9udjlodXVMVmt1dGN5c3pRLXBoc3Z5OHNaNXJz0gFwQVVfeXFMT05OUThWMTc3UVBlZG9WbFhkcWx3RGtHOGdWc2xQXzhQLXR6NFhZWFdFT3RwcHVHR0s2RDdybnJKRlBrdkFMWkplTjVIWnpVSG1lN3NkN0RBaDhyWlI3Ymp4V1VMbDJob2NvZW5CWEtMMw?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-5",
-    "title": "노동 장관 “정년연장 땐 임금·직무 재설계…AI·청년으로 숙련 이어야”",
-    "source": "서울경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "보상·근로시간",
-    "tags": [
-      "임금"
-    ],
-    "summary": "노동 장관 “정년연장 땐 임금·직무 재설계…AI·청년으로 숙련 이어야” 서울경제",
-    "bullets": [
-      "노동 장관 “정년연장 땐 임금·직무 재설계…AI·청년으로 숙련 이어야” 서울경제"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UeC1PckJoa3RRR21KS2JWOFdEVWFTdUlva09FZ0hZT0Vsc2Y4aFREQ1N6OUprbUNudExVNEppOEFDU1NiZmlvVUhiWDFkVkRYY3fSAVNBVV95cUxOWmw2ZTdDTjFWUlpyRjdTNXhKZVM4YV9aZXRfUUxEbm1PeDJMSTJMWUFwc3o5dm1TS2hGelpXYV9FbE5UYlM1QWVuR2NmV2U4S29xZw?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-6",
-    "title": "만 39세도 대상…은행권 연말 희망퇴직 본격화",
-    "source": "서울경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "희망퇴직"
-    ],
-    "summary": "만 39세도 대상…은행권 연말 희망퇴직 본격화 서울경제",
-    "bullets": [
-      "만 39세도 대상…은행권 연말 희망퇴직 본격화 서울경제"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5DaXNhZTk4UWlGOFN2eXJCNHRTRjNybkxxelBwM3BWbFBVYXYxcHB3VTVlWkhBM2lSOVZJNXM0VW9GMXBhMV9va195NkxIYW5FZkHSAVNBVV95cUxOM1NqSFNMT182aVJyX2dsY0NhS2VfZVEyOFprRUtlNlJkTmEwYW9ETldGU29KNTFyN1lNcEtqV3psOTQyWDc3cndobUlJQjhiX3ZQRQ?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-7",
-    "title": "신한銀, 39세 이상 직원 대상 희망퇴직…최대 31개월 임금 지급",
-    "source": "머니투데이",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "보상·근로시간",
-    "tags": [
-      "임금"
-    ],
-    "summary": "신한銀, 39세 이상 직원 대상 희망퇴직…최대 31개월 임금 지급 머니투데이",
-    "bullets": [
-      "신한銀, 39세 이상 직원 대상 희망퇴직…최대 31개월 임금 지급 머니투데이"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rZE9iZXd6cTNKQXI4d3FqSlA0dGxiTFBLQUZReUwzSjNKM2xscTgxcTRiRXBtdldyWi0xeXVrVWc2UVVIMnU5ZGZXTXBSWXZqUUpUVERHa3M4bUxRdElTXzByVEhjMEIyd2Fv0gFwQVVfeXFMT2pLVy1WUGxaY1V2NVVLNW5sSjhpOXZQTndKVE4xdTZ0Z3NzSWxBVncyRzg5WmEtWWhiNkNnSUg2aHRCMy1pa2dxaVUtZEV0cnotMDFyeE5FX25EaXh2M2VlOHI4azNCc2c5X2VuUlBCMg?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-8",
-    "title": "[단독] 대신증권, 50세도 희망퇴직 배경은? [fn마켓워치]",
-    "source": "파이낸셜뉴스",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "희망퇴직"
-    ],
-    "summary": "[단독] 대신증권, 50세도 희망퇴직 배경은? [fn마켓워치] 파이낸셜뉴스",
-    "bullets": [
-      "[단독] 대신증권, 50세도 희망퇴직 배경은? [fn마켓워치] 파이낸셜뉴스"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjWElzWElvV2drUEZPZkhFR3AxR1hyT0MwREExVWZyWjh3LU1Lc2V4b0lILVprdWpDUllKLWRyQ2Q4Y0JHTXVjT0x3UnMtRWI2N3ZmNnFyT2FUUQ?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-9",
-    "title": "노동장관도 정년연장 부작용 언급…\"좋은 일자리서 세대 간 충돌 우려\"",
-    "source": "한국경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "정년"
-    ],
-    "summary": "노동장관도 정년연장 부작용 언급…\"좋은 일자리서 세대 간 충돌 우려\" 한국경제",
-    "bullets": [
-      "노동장관도 정년연장 부작용 언급…\"좋은 일자리서 세대 간 충돌 우려\" 한국경제"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01aDRkVzdpTkQyN21OeGI4eUVaMGNfa09jUzQzN09VbkFqWXVBWW9uTjVPM2RCa2NKVWROaW9Pb2ZlN25wb0ZGaHZQb2JsUi1adGNxa1F5S01qQQ?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-10",
-    "title": "악화하는 고용동향에 청년실업 '빨간불'…정년연장 논란 점화",
-    "source": "매일경제 마켓",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "정년"
-    ],
-    "summary": "악화하는 고용동향에 청년실업 '빨간불'…정년연장 논란 점화 매일경제 마켓",
-    "bullets": [
-      "악화하는 고용동향에 청년실업 '빨간불'…정년연장 논란 점화 매일경제 마켓"
-    ],
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1VRGtXcDVpbHpFa01IaXlRclNMVUVSNnBtOC1rYW10LUtzMGtnTy1RZWRGT0MwMV9ibjJOSTFPVFdpRHVabFRwWkZxeWVGS2FmTVE?oc=5",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
     "id": "art-20261217-4",
@@ -348,7 +98,10 @@
     "url": "https://www.koreadaily.com/article/20261216071042579",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
     "id": "art-20261217-5",
@@ -371,30 +124,10 @@
     "url": "https://www.etnews.com/20261216000298",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261217-8",
-    "title": "우아한형제들, 내년부터 '배민'으로 사명 바꾼다",
-    "source": "한국경제",
-    "date": "2026-12-16",
-    "scrapedDate": "2026-12-17",
-    "category": "조직·인재",
-    "tags": [
-      "조직개편",
-      "사명변경",
-      "브랜드"
-    ],
-    "bullets": [
-      "우아한형제들이 2027년 1월부터 사명을 '배민(Baemin Corp.)'으로 변경하기로 결정함",
-      "물류·배달 자회사 우아한청년들의 사명 역시 '배민커넥트'로 함께 바뀔 예정임",
-      "서비스 브랜드와 법인명을 일치시켜 대외 인지도 제고 및 조직 정체성 통합을 추진하는 조치로 풀이됨"
-    ],
-    "summary": "우아한형제들이 2027년 1월 사명을 '배민'으로 변경하고 우아한청년들은 '배민커넥트'로 바꿀 예정임.",
-    "url": "https://www.hankyung.com/article/2026121645591",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
     "id": "art-20261217-6",
@@ -417,186 +150,373 @@
     "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238228",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261217-7",
+    "title": "1987년생도 희망퇴직…은행권 인력 재편 속도",
+    "source": "서울경제",
+    "date": "2026-12-17",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "희망퇴직",
+      "인력재편",
+      "금융권"
+    ],
+    "bullets": [
+      "신한은행이 희망퇴직 대상 연령을 만 39세(1987년생)까지 확대하며 은행권 인력 재편 속도가 빨라지고 있음",
+      "40대 희망퇴직자에게는 3년치 이상의 특별퇴직금을 지급하는 조건이 제시됨",
+      "디지털 전환 및 점포 축소 흐름 속에서 금융권의 희망퇴직 대상 저연령화 추세가 뚜렷해짐"
+    ],
+    "summary": "신한은행이 만 39세(1987년생)까지 희망퇴직 대상을 확대하며 은행권 인력 재편이 가속화됨.",
+    "url": "https://www.sedaily.com/article/20127538",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261217-8",
+    "title": "우아한형제들, 내년부터 '배민'으로 사명 바꾼다",
+    "source": "한국경제",
+    "date": "2026-12-16",
+    "scrapedDate": "2026-12-17",
+    "category": "조직·인재",
+    "tags": [
+      "조직개편",
+      "사명변경",
+      "브랜드"
+    ],
+    "bullets": [
+      "우아한형제들이 2027년 1월부터 사명을 '배민(Baemin Corp.)'으로 변경하기로 결정함",
+      "물류·배달 자회사 우아한청년들의 사명 역시 '배민커넥트'로 함께 바뀔 예정임",
+      "서비스 브랜드와 법인명을 일치시켜 대외 인지도 제고 및 조직 정체성 통합을 추진하는 조치로 풀이됨"
+    ],
+    "summary": "우아한형제들이 2027년 1월 사명을 '배민'으로 변경하고 우아한청년들은 '배민커넥트'로 바꿀 예정임.",
+    "url": "https://www.hankyung.com/article/2026121645591",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261217-9",
+    "title": "억대 연봉 내걸고 '인력 빼가기'…판 키우는 삼성의 걸림돌",
+    "source": "한국경제",
+    "date": "2026-12-17",
+    "scrapedDate": "2026-12-17",
+    "category": "채용·시장",
+    "tags": [
+      "반도체",
+      "인재유출",
+      "채용시장"
+    ],
+    "bullets": [
+      "삼성전자가 미국 텍사스 반도체 투자를 기존 대비 3.6배 확대한 총 1,330억 달러 규모로 키우는 가운데 현지 인력 확보 경쟁이 치열해짐",
+      "경쟁사들이 억대 연봉을 제시하며 핵심 인재 스카우트에 나서면서 삼성의 대규모 투자 추진에 걸림돌로 작용하고 있음",
+      "글로벌 반도체 인재 수급 경쟁이 격화되며 핵심 기술 인력 유지와 보상 경쟁력이 주요 과제로 부각됨"
+    ],
+    "summary": "미 텍사스 반도체 투자 3.6배 확대 속에서 경쟁사의 억대 연봉 인력 빼가기가 삼성의 과제로 부상함.",
+    "url": "https://www.hankyung.com/article/202612174959i",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261217-10",
+    "title": "청년 일자리·임금 격차 해법 찾는다…AI 전환·원하청 교섭 과제",
+    "source": "머니투데이",
+    "date": "2026-12-17",
+    "scrapedDate": "2026-12-17",
+    "category": "채용·시장",
+    "tags": [
+      "청년고용",
+      "임금격차",
+      "AI전환"
+    ],
+    "bullets": [
+      "고용노동부가 국책연구기관장 및 학계와 정책 논의 자리를 마련해 청년 일자리 감소와 임금 격차 해소 방안을 모색함",
+      "산업 전반의 AI 전환에 따른 직무 변화와 노동시장 이중구조 완화가 핵심 의제로 다뤄짐",
+      "원하청 교섭 구조 개선 등 중장기 노동시장 정책 과제를 중심으로 논의가 진행됨"
+    ],
+    "summary": "고용노동부가 국책연구기관·학계와 함께 AI 전환 및 원하청 교섭 등 청년 일자리·임금 격차 해법을 논의함.",
+    "url": "https://www.mt.co.kr/economy/2026/12/17/2026121708345297897",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261215-1",
+    "title": "인사·노무 판례 및 동향 2026년 12월호 (자회사 정규직 채용·교대근무 휴게시간)",
+    "source": "Dentons Lee",
+    "date": "2026-12-15",
+    "scrapedDate": "2026-12-15",
+    "category": "판례·분쟁",
+    "tags": [
+      "파견법",
+      "직접고용",
+      "휴게시간"
+    ],
+    "bullets": [
+      "자회사가 파견근로자를 정규직으로 채용한 경우 사용사업주가 직접고용의무를 이행한 것으로 볼 수 있는지 다룬 최신 판결을 정리함",
+      "교대근무자의 휴게시간 부여 기준과 관련한 주요 노무 쟁점을 함께 분석함",
+      "파견·도급 인력 운영 및 교대제 사업장의 노무 리스크 점검에 참고할 수 있는 12월 판례 동향임"
+    ],
+    "summary": "자회사 정규직 채용 시 직접고용의무 이행 여부 및 교대근무자 휴게시간 관련 12월 주요 판례를 분석함.",
+    "url": "https://www.dentonslee.com/ko/insights/articles/2026/december/14/dentons-lee-labor-and-employment-case-updates-and-trends-december-2026",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261215-2",
+    "title": "고용노동부, 산재예방 사각지대 해소 국비 143억 원 공모",
+    "source": "대한민국 정책브리핑",
+    "date": "2026-12-15",
+    "scrapedDate": "2026-12-15",
+    "category": "노무사건",
+    "tags": [
+      "산재",
+      "산업안전",
+      "고용노동부"
+    ],
+    "bullets": [
+      "고용노동부가 산업재해 예방 사각지대 해소를 위해 국비 143억 원 규모의 공모 사업을 추진함",
+      "중소·취약 사업장의 안전보건 관리 역량 제고와 사고 예방 지원이 핵심 목적임",
+      "기업은 해당 지원 사업 대상 여부를 확인해 사내 안전보건 예방 비용 절감에 활용할 수 있음"
+    ],
+    "summary": "고용노동부가 산재예방 사각지대 해소를 위해 국비 143억 원 규모 지원 공모를 진행함.",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793764&pWise=sub&pWiseSub=C1",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261215-3",
+    "title": "창원지법 2026고단513, 임금·퇴직금 5,700만 원 체불 징역 6월 집행유예 1년",
+    "source": "대한민국 법원",
+    "date": "2026-12-15",
+    "scrapedDate": "2026-12-15",
+    "category": "판례·분쟁",
+    "tags": [
+      "임금체불",
+      "퇴직금",
+      "판결"
+    ],
+    "bullets": [
+      "창원지방법원이 임금 및 퇴직금 합계 5,700만 원을 체불한 사건(2026고단513)에 대해 징역 6월·집행유예 1년을 선고함",
+      "임금·퇴직금 체불에 대한 형사처벌 강화 기조 속에서 실형 위험이 재확인됨",
+      "사업장은 정기 급여 및 퇴직금 정산 기한(퇴직 후 14일 이내) 준수 여부를 상시 점검할 필요가 있음"
+    ],
+    "summary": "임금·퇴직금 5,700만 원 체불 사건에서 징역 6월·집행유예 1년이 선고됨.",
+    "url": "https://www.scourt.go.kr/portal/dcboard/DcNewsViewAction.work;jsessionid=J1sP1wBiGUkjzkOr6Rai0vwZX1hlIq7pJMBehpEUupqpOz5yjUYEP4fcUM1QmJCF.BJEUWS05_servlet_SCWWW?gubun=44&searchOption=&searchWord=&seqnum=28896",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
     "id": "art-20261214-1",
-    "title": "[단독] 크린토피아 세탁공장 여성만 저임금, 법원 “성차별”",
+    "title": "민주당 \"정년연장 입법 연내 처리 어렵다\"",
     "source": "매일노동뉴스",
     "date": "2026-12-14",
-    "category": "판례·분쟁",
+    "scrapedDate": "2026-12-14",
+    "category": "법령·제도",
     "tags": [
-      "남녀고용평등법",
-      "동일가치노동",
-      "임금차별",
-      "통상임금"
+      "정년연장",
+      "고령자고용",
+      "재고용"
     ],
-    "summary": "법원은 세탁공장 여성노동자에게 남성 설비배송 직군보다 낮은 기본급 급여표를 적용해 수당·상여금·통상임금 차이를 초래한 것은 남녀고용평등법상 성차별이라며 노동위 시정명령을 유지함.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238218",
+    "bullets": [
+      "민주당 정년연장특위 위원장(소병훈 의원)이 2029년부터 2년마다 1세씩 정년을 올려 2037년 65세 정년연장을 완성하고, 2028년부터 퇴직 후 재고용 제도를 단계적으로 의무화하는 고령자고용법 개정안을 발의함",
+      "청년고용 위축 우려가 이어지며 당정은 당·정부 공식 입장이 아니라고 선을 그었고, 연내 처리도 어렵다는 기조를 확인함",
+      "기업 HR은 법정 정년연장·계속고용 시나리오별 인건비와 임금체계 개편안을 중장기 과제로 검토할 필요가 있음"
+    ],
+    "summary": "2037년 65세 정년연장·2028년 재고용 의무화 법안 발의 후 청년고용 우려로 연내 처리가 어려워짐.",
+    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238262",
     "reviewed": false,
-    "bookmarked": true,
-    "memo": ""
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
-    "id": "art-20261214-2",
-    "title": "[단독-최대 800만원 삭감] 도로공사 현장지원직의 서러운 임금피크제",
-    "source": "매일노동뉴스",
-    "date": "2026-12-14",
+    "id": "art-20261212-1",
+    "title": "특정 질병 걸리면 자동 산재…'산재 추정' 법제화 눈앞, 기업 부담 커질 듯",
+    "source": "한국경제",
+    "date": "2026-12-12",
+    "scrapedDate": "2026-12-12",
+    "category": "노무사건",
+    "tags": [
+      "산재",
+      "업무상질병",
+      "중대재해"
+    ],
+    "bullets": [
+      "특정 업종 종사자가 특정 질병에 걸릴 경우 산재로 자동 인정하는 '산재 추정' 제도가 법제화를 눈앞에 두고 있음",
+      "개정안에 따르면 10년 이상 건설 용접공이 허리디스크에 걸리면 산재로 자동 인정되며, 대상 질병도 확대될 방침임",
+      "고시 완화 이후 근골격계 질병 산재 승인율이 98~99%에 달해 경영계는 기업 산재보험 부담 증가를 우려하고 있음"
+    ],
+    "summary": "특정 직종·질병의 '산재 추정' 법제화가 추진되며 근골격계 등 기업의 산재 부담 우려가 커짐.",
+    "url": "https://www.hankyung.com/article/2026121151001",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261210-1",
+    "title": "임금체불과 휴직은 다르다…법제처 \"직원 근로 제공 시 건강보험료 납부 유예 불가\"",
+    "source": "데일리메디",
+    "date": "2026-12-10",
+    "scrapedDate": "2026-12-10",
+    "category": "법령·제도",
+    "tags": [
+      "임금체불",
+      "건강보험료",
+      "법제처"
+    ],
+    "bullets": [
+      "법제처가 경영난으로 임금을 지급하지 못하는 사업장이라도 직원이 실제 근로를 제공한 경우 건강보험료 납입고지 유예 혜택을 받을 수 없다고 법령해석함",
+      "임금 지급 의무가 발생하는 근로 제공 상태는 휴직과 법적으로 구별된다는 점을 명확히 함",
+      "자금난 사업장은 인건비 미지급과 4대보험 납부 의무가 별도로 관리됨을 유의해야 함"
+    ],
+    "summary": "경영난으로 임금체불 중이라도 근로가 제공됐다면 건강보험료 납부 유예가 불가하다는 법제처 해석이 나옴.",
+    "url": "https://www.dailymedi.com/news/news_view.php?ca_id=22&wr_id=943487",
+    "reviewed": false,
+    "bookmarked": false,
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
+  },
+  {
+    "id": "art-20261209-1",
+    "title": "반차 '30분 휴식' 의무 사라진다…4시간 일하고 바로 퇴근",
+    "source": "월간노동법률",
+    "date": "2026-12-09",
+    "scrapedDate": "2026-12-09",
     "category": "보상·근로시간",
     "tags": [
-      "임금피크제",
-      "무기계약직",
-      "저임금",
-      "기본급"
+      "휴게시간",
+      "반차",
+      "근로기준법"
     ],
-    "summary": "한국도로공사가 저임금 무기계약직인 현장지원직 250여 명에게도 임금피크제를 적용해 기본급 20%를 삭감(연 최대 796만 원 감소)한 사실이 확인돼 정부 저임금 적용 제외 권고 위반 논란이 제기됨.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238221",
+    "bullets": [
+      "반차 사용 등으로 4시간만 근무하는 경우 부여해야 했던 '30분 휴게시간' 의무가 완화됨",
+      "이에 따라 근로자가 4시간 근무 후 별도 휴게시간 없이 바로 퇴근할 수 있게 됨",
+      "기업 HR은 사내 근태관리 시스템과 취업규칙의 반차 휴게시간 설정 변경 여부를 점검할 필요가 있음"
+    ],
+    "summary": "반차 사용 시 4시간 근무에 따른 '30분 휴게시간' 의무가 사라져 즉시 퇴근이 가능해짐.",
+    "url": "https://www.worklaw.co.kr/main2022/view/view.asp?in_cate=123&in_cate2=0&bi_pidx=39809",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
-    "id": "art-20261214-3",
-    "title": "내년 교섭의제 ‘AI 도입시 노조 참여권’ 뜰까",
+    "id": "art-20261204-1",
+    "title": "'재고용 원칙' 허문 여당 정년연장법안",
     "source": "매일노동뉴스",
-    "date": "2026-12-14",
-    "category": "HR테크·AI",
+    "date": "2026-12-04",
+    "scrapedDate": "2026-12-04",
+    "category": "법령·제도",
     "tags": [
-      "AI도입",
-      "노사교섭",
-      "단체협약",
-      "노란봉투법"
-    ],
-    "summary": "AI 확산과 산업구조 재편에 따라 2027년 노사 교섭에서 신기술·AI 도입 시 노조의 사전 참여권과 고용·직무전환 합의가 핵심 의제로 부상할 전망.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238230",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261214-4",
-    "title": "내가 가르친 AI가 내 자리에 앉는다면",
-    "source": "매일노동뉴스",
-    "date": "2026-12-14",
-    "category": "HR테크·AI",
-    "tags": [
-      "AI학습데이터",
-      "암묵지",
-      "고용보장",
-      "직무전환"
-    ],
-    "summary": "근로자의 업무 기록과 숙련 암묵지가 AI 학습 데이터로 활용되는 가운데, 데이터 제공 동의·이익 배분(직무발명 원리 준용)·고용보장 기준을 단체협약과 법제도로 정립해야 한다는 지적.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238235",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261214-5",
-    "title": "‘월급 500만원’ 넘으면 더 불안…직장인 3명 중 1명, 구조조정 불안",
-    "source": "머니투데이",
-    "date": "2026-12-14",
-    "category": "조직·인재",
-    "tags": [
-      "구조조정",
-      "경영상해고",
-      "고용불안",
-      "근로자대표"
-    ],
-    "summary": "직장인 3명 중 1명이 구조조정 불안을 느끼고 있으며, 절반 이상(51.4%)이 경영상 해고 요건 강화 및 노조·근로자대표 사전 협의·동의 의무화가 필요하다고 응답함.",
-    "url": "https://www.mt.co.kr/society/2026/12/14/2026121408034452776",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261214-6",
-    "title": "직장인 5명 중 1명 “회사서 구조조정 추진 중”",
-    "source": "매일노동뉴스",
-    "date": "2026-12-14",
-    "category": "채용·시장",
-    "tags": [
-      "구조조정",
-      "희망퇴직",
-      "인력감축",
-      "고용동향"
-    ],
-    "summary": "국내 직장인 5명 중 1명이 현재 소속 회사에서 구조조정이 추진 중이라고 응답하며 연말 인력 운영 및 고용안정 이슈가 확대되고 있음.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238223",
-    "reviewed": false,
-    "bookmarked": false,
-    "memo": ""
-  },
-  {
-    "id": "art-20261214-7",
-    "title": "3연임 양경수 민주노총 위원장, 사회적 대화 재추진 공식화",
-    "source": "매일노동뉴스",
-    "date": "2026-12-14",
-    "category": "판례·분쟁",
-    "tags": [
-      "민주노총",
-      "사회적대화",
       "정년연장",
+      "재고용",
       "노사관계"
     ],
-    "summary": "직선제 첫 3선에 성공한 양경수 민주노총 위원장이 대의원대회를 거쳐 사회적 교섭 재추진을 공식화하며, 정년연장과 청년 일자리 분리 대응 기조를 밝힘.",
-    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238220",
+    "bullets": [
+      "더불어민주당 정년연장특별위원회가 노사 합의 없이 활동을 종료하고 정년연장법안을 발의하기로 함",
+      "기존에 논의되던 '재고용 원칙'과 다른 방향의 법안이 추진되면서 노사 간 쟁점이 부각됨",
+      "합의되지 않은 쟁점은 향후 국회 입법 과정에서 추가 논의될 전망임"
+    ],
+    "summary": "여당 정년연장특위가 노사 합의 없이 재고용 원칙과 다른 정년연장법안을 추진하기로 함.",
+    "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238049",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
-    "id": "art-20261214-8",
-    "title": "[알쏭달쏭 노무상식] 휴직자 조기 복직에 따른 대체인력 중도 해지 가능할까?",
-    "source": "국토매일",
-    "date": "2026-12-14",
+    "id": "art-20261202-1",
+    "title": "[2026년 인사노무 다이어리①] 2027년 핵심 쟁점은 '정년 연장'",
+    "source": "월간노동법률",
+    "date": "2026-12-02",
+    "scrapedDate": "2026-12-02",
     "category": "법령·제도",
     "tags": [
-      "대체인력",
-      "기간제근로자",
-      "조기복직",
-      "근로계약"
+      "정년연장",
+      "노동조합법",
+      "HR전략"
     ],
-    "summary": "휴직자의 조기 복직만을 사유로 기간제 대체인력의 근로계약을 만료 전 일방 해지할 수 없으며, 당사자 합의 등 별도 사정이 없는 한 약정 기간까지 유지해야 함.",
-    "url": "http://www.pmnews.co.kr/125049",
-    "reviewed": false,
-    "bookmarked": true,
-    "memo": ""
-  },
-  {
-    "id": "art-20261214-9",
-    "title": "73년만에 '노동감독관 직무집행법' 제정…'직무·권한 체계화'",
-    "source": "구미뉴스",
-    "date": "2026-12-14",
-    "category": "법령·제도",
-    "tags": [
-      "노동감독관",
-      "30인미만사업장",
-      "예방감독",
-      "산업안전"
+    "bullets": [
+      "2026년 인사노무 분야 최대 화두였던 개정 노동조합법에 이어 2027년 핵심 쟁점으로 '정년 연장'을 지목함",
+      "고령화와 인구 감소라는 구조적 변화 속에서 더 이상 미룰 수 없는 과제로 진단함",
+      "기업은 내년도 인력 계획 수립 시 정년 연장 및 임금체계 개편 이슈를 선제적으로 반영할 필요가 있음"
     ],
-    "summary": "근로감독관에서 노동감독관으로 명칭을 변경하고 서울·경기 등 5개 지자체 지방노동감독관 30명이 30인 미만 사업장 332곳을 대상으로 예방 중심 감독에 착수함.",
-    "url": "https://www.guminews.net/news/articleView.html?idxno=18100",
+    "summary": "2026년 개정 노조법에 이어 2027년 인사노무 최대 화두로 '정년 연장'을 전망함.",
+    "url": "https://www.worklaw.co.kr/main2022/view/view.asp?in_cate=126&in_cate2=0&bi_pidx=39780",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   },
   {
-    "id": "art-20261214-10",
-    "title": "위험성평가의 길잡이, 사업장 안내서 배포 (12월 14일 배포)",
-    "source": "고용노동부 보도자료",
-    "date": "2026-12-14",
-    "category": "법령·제도",
+    "id": "art-20261201-1",
+    "title": "화재·붕괴 사고도 정부가 원인을 조사한다…12월 1일부터 넓어진 산안법 조사 권한",
+    "source": "로씨(lawcc)",
+    "date": "2026-12-02",
+    "scrapedDate": "2026-12-01",
+    "category": "노무사건",
     "tags": [
-      "위험성평가",
-      "산업안전보건",
-      "노동자대표",
-      "과태료"
+      "중대재해",
+      "산업안전보건법",
+      "과징금"
     ],
-    "summary": "고용노동부와 안전보건공단이 12월 14일 노동자대표 참여 의무 신설과 내년 과태료 적용 대비 체크포인트를 담은 2027 제도 개편 반영 위험성평가 안내서를 전면 개정 배포함.",
-    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20395",
+    "bullets": [
+      "2026년 12월 1일 시행된 개정 산업안전보건법(제56조·제56조의2)에 따라 화재·폭발·붕괴처럼 큰 피해로 번질 수 있는 사고는 중대재해에 이르지 않았더라도 정부가 원인 조사를 할 수 있음",
+      "중대재해 사건이 공소 제기되면 고용노동부 장관이 재해조사보고서를 의무 공개하며, 안전보건공단 등의 출입·면담·자료 제출 요구 권한이 명시됨",
+      "또한 2027년 4월 28일 이후부터는 노동자 작업중지 요구 및 1년간 3명 이상 사망 시 3년 평균 영업이익 5% 범위 과징금(최소 30억 원 기준) 제도도 시행될 예정임"
+    ],
+    "summary": "12월 1일부터 대형 화재·붕괴 사고의 정부 원인 조사 및 보고서 공개가 확대되고, 2027년 사망사고 과징금도 도입됨.",
+    "url": "https://www.lawcc.co.kr/news/20261130-b7htgd/",
     "reviewed": false,
     "bookmarked": false,
-    "memo": ""
+    "memo": "",
+    "actionRequired": false,
+    "actionMemo": "",
+    "actionStatus": "검토 중"
   }
 ]
