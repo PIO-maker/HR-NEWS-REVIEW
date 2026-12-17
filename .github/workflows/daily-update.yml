@@ -2,7 +2,7 @@ name: Daily HR & Labor News Update (07:00 KST)
 
 on:
   schedule:
-    - cron: "0 22 * * *"   # 매일 KST 오전 7시 (월~일, 공휴일 포함)
+    - cron: "6 22 * * *"   # 매일 KST 오전 7시 (월~일, 공휴일 포함)
   workflow_dispatch:
 
 permissions:
