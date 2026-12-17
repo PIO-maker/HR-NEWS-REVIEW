@@ -3,560 +3,558 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HR·노무 데일리 뉴스 리뷰 | Daily HR & Labor Brief</title>
+  <title>HR·노무 Issue Brief | 데일리 뉴스 리뷰</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --brand: #7c0a24;
+      --brand-hover: #64081d;
+      --brand-soft: #fdf2f4;
+      --bg-page: #faf9f7;
+      --border-subtle: #e9e7e4;
+    }
     body {
       font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: var(--bg-page);
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
     }
+    .brand-bg { background-color: var(--brand); }
+    .brand-text { color: var(--brand); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 2px;
+      gap: 4px;
     }
-    .scrollbar-thin::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
     }
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-      background-color: #cbd5e1;
-      border-radius: 9999px;
+    @media (max-width: 480px) {
+      .week-grid { gap: 4px; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Top Navigation -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i data-lucide="newspaper" class="w-5 h-5"></i>
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur-sm border-b border-[#eceae6] sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <button id="btnBrandReset" type="button" class="flex items-center gap-2 shrink-0 text-left">
+        <div class="w-8 h-8 rounded-lg brand-bg text-white flex items-center justify-center shadow-xs shrink-0">
+          <i data-lucide="newspaper" class="w-4 h-4"></i>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">HR·노무 데일리 뉴스 리뷰</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">GitHub Pages Ready</span>
-          </div>
-          <p class="text-xs text-slate-500">주요 인사·노무 기사 10선 카테고리·태그·달력 기간별 리뷰</p>
+        <div class="leading-none">
+          <span class="text-sm sm:text-base font-extrabold tracking-tight brand-text">HR·노무</span>
+          <span class="text-sm sm:text-base font-medium tracking-tight text-[#8f384c] ml-1">Issue Brief</span>
         </div>
+      </button>
+
+      <!-- Pill Search Bar (Desktop/Tablet) -->
+      <div class="relative flex-1 max-w-xs hidden sm:block">
+        <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="searchInput" type="text" placeholder="기사 검색" class="w-full pl-9 pr-3 py-1.5 text-sm rounded-full bg-neutral-100/80 border border-[#e6e4e0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24] transition" />
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnCopyBriefing" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-          <i data-lucide="clipboard-copy" class="w-3.5 h-3.5"></i>
-          <span>브리핑 복사</span>
+      <!-- Compact Action Icons -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnToggleMobileSearch" type="button" class="sm:hidden p-2 rounded-full text-neutral-600 hover:bg-neutral-100 transition" aria-label="기사 검색">
+          <i data-lucide="search" class="w-4 h-4"></i>
         </button>
-        <button id="btnGithubGuide" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-          <i data-lucide="github" class="w-3.5 h-3.5"></i>
-          <span>GitHub 배포</span>
+        <button id="btnCopyBriefing" type="button" class="p-2 rounded-full text-neutral-600 hover:bg-neutral-100 transition" title="브리핑 복사" aria-label="브리핑 복사">
+          <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
         </button>
-        <button id="btnDataModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-          <i data-lucide="database" class="w-3.5 h-3.5"></i>
-          <span>JSON 백업</span>
+        <button id="btnDataModal" type="button" class="p-2 rounded-full text-neutral-600 hover:bg-neutral-100 transition" title="JSON 백업/불러오기" aria-label="JSON 백업 및 불러오기">
+          <i data-lucide="database" class="w-4 h-4"></i>
         </button>
-        <button id="btnAddArticle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+        <button id="btnGithubGuide" type="button" class="hidden sm:inline-flex p-2 rounded-full text-neutral-600 hover:bg-neutral-100 transition" title="GitHub 배포 가이드" aria-label="GitHub 배포 가이드">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </button>
+        <button id="btnAddArticle" type="button" class="ml-0.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white shadow-xs transition">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span>기사 추가</span>
+          <span class="hidden sm:inline">기사 추가</span>
         </button>
+      </div>
+    </div>
+
+    <!-- Expandable Mobile Search Bar -->
+    <div id="mobileSearchWrap" class="hidden sm:hidden px-3.5 pb-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="mobileSearchInput" type="text" placeholder="기사 제목, 출처, #태그 검색" class="w-full pl-9 pr-3 py-2 text-sm rounded-full bg-neutral-100 border border-[#e6e4e0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
-    <!-- Daily Review Progress & Quick Search Links -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
-      <!-- Progress Card -->
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Today's Review Status</span>
-            <h2 id="summaryHeadline" class="text-base font-bold text-slate-900 mt-0.5">오늘의 리뷰 현황: 0 / 10건 완료</h2>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-100">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-              <span id="statReviewed">완료 0</span>
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-medium border border-amber-100">
-              <i data-lucide="star" class="w-3.5 h-3.5"></i>
-              <span id="statBookmarked">중요 0</span>
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 font-medium border border-sky-100">
-              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-              <span id="statMemos">메모 0</span>
-            </span>
-          </div>
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-5 py-4 space-y-4">
+    <!-- Unified Filter Card (Inspired by KMBA PEOPLE HR Issue Brief) -->
+    <section class="bg-white rounded-2xl border border-[#eceae6] p-3.5 sm:p-4 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3.5">
+      <!-- Period Row -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-semibold text-neutral-500">기간</span>
+          <span id="periodLabel" class="text-sm font-bold text-neutral-900">전체 기간</span>
+          <span id="reviewStatusChip" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 text-neutral-700">
+            리뷰 0/0
+          </span>
         </div>
-        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-          <div id="progressBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="flex items-center gap-2">
+          <button id="btnClearPeriod" type="button" class="hidden text-xs font-medium text-neutral-500 hover:text-neutral-800 transition">전체 보기</button>
+          <button id="btnOpenCalendar" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold brand-text bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#f2d0d7] transition">
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+            <span>달력</span>
+          </button>
         </div>
       </div>
 
-      <!-- Daily Search Shortcuts -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+      <!-- Weekly Date Strip (Mon - Sun) based on Scraped/Distributed Date -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button id="btnPrevWeek" type="button" class="p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition shrink-0" aria-label="이전 주">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <div id="weekStrip" class="week-grid flex-1 min-w-0"></div>
+        <button id="btnNextWeek" type="button" class="p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition shrink-0" aria-label="다음 주">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Category Row -->
+      <div class="space-y-1.5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-indigo-600"></i>
-            매일 10건 기사 빠른 검색
-          </span>
-          <span class="text-[11px] text-slate-400">새 탭 열기</span>
+          <span class="text-xs font-semibold text-neutral-500">카테고리</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnToggleUnreviewed" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition">미완료만</button>
+            <button id="btnToggleBookmarked" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition">중요만</button>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-1.5">
-          <a href="https://news.google.com/search?q=HR+%EC%9D%B8%EC%82%AC+%EB%85%B8%EB%AC%B4+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&hl=ko&gl=KR&ceid=KR%3Ako" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition">
-            <span>Google 뉴스</span>
-            <i data-lucide="external-link" class="w-3 h-3"></i>
-          </a>
-          <a href="https://search.naver.com/search.naver?where=news&query=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition">
-            <span>네이버 뉴스</span>
-            <i data-lucide="external-link" class="w-3 h-3"></i>
-          </a>
-          <a href="https://www.moel.go.kr/news/enews/report/enewsList.do" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 transition">
-            <span>고용노동부</span>
-            <i data-lucide="external-link" class="w-3 h-3"></i>
-          </a>
-          <a href="https://www.worklaw.co.kr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-700 border border-slate-200 transition">
-            <span>노동법률</span>
-            <i data-lucide="external-link" class="w-3 h-3"></i>
-          </a>
+        <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Topic / Tag Row -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-neutral-500">주제</span>
+          <button id="btnClearTag" type="button" class="hidden text-[11px] font-semibold brand-text hover:underline">주제 해제</button>
         </div>
+        <div id="tagCloud" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
     </section>
 
-    <!-- Main Workspace Layout: Sidebar (Calendar + Tags) & Content (Categories + Articles) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Left Sidebar: Calendar Date Picker & Tag Cloud -->
-      <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
-        <!-- Calendar Date Range Filter -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-              <i data-lucide="calendar-days" class="w-4 h-4 text-indigo-600"></i>
-              <span>기간 선택 (달력)</span>
-            </h3>
-            <button id="btnClearDates" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition">초기화</button>
-          </div>
+    <!-- List Heading & View Switch -->
+    <section class="flex items-center justify-between gap-2 px-0.5">
+      <div class="flex items-baseline gap-2 min-w-0">
+        <h2 id="listHeading" class="text-base sm:text-lg font-extrabold text-neutral-900 truncate">전체 기사</h2>
+        <span id="listSubcount" class="text-xs font-medium text-neutral-500 shrink-0">기사 0건</span>
+      </div>
+      <div class="inline-flex rounded-full bg-neutral-200/70 p-0.5 shrink-0">
+        <button id="btnViewList" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-neutral-900 shadow-xs transition">목록</button>
+        <button id="btnViewGrouped" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-neutral-600 hover:text-neutral-900 transition">카테고리별</button>
+      </div>
+    </section>
 
-          <!-- Selected Range Display -->
-          <div class="mb-3 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between gap-2">
-            <span class="text-slate-500 shrink-0">선택 기간</span>
-            <span id="selectedRangeText" class="font-semibold text-slate-800 truncate">전체 기간</span>
-          </div>
-
-          <!-- Calendar Month Navigation -->
-          <div class="flex items-center justify-between mb-2">
-            <button id="btnPrevMonth" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition" aria-label="이전 달">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i>
-            </button>
-            <span id="calendarMonthLabel" class="text-sm font-bold text-slate-800">2026년 12월</span>
-            <button id="btnNextMonth" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition" aria-label="다음 달">
-              <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <!-- Weekday Headers -->
-          <div class="calendar-grid text-center text-[11px] font-semibold text-slate-400 mb-1">
-            <div class="text-rose-400">일</div>
-            <div>월</div>
-            <div>화</div>
-            <div>수</div>
-            <div>목</div>
-            <div>금</div>
-            <div class="text-sky-500">토</div>
-          </div>
-
-          <!-- Calendar Days Container -->
-          <div id="calendarDays" class="calendar-grid text-xs"></div>
-
-          <p class="mt-2.5 text-[11px] text-slate-400 leading-relaxed">
-            시작일과 종료일을 차례로 클릭하세요. 점(•) 표시는 기사가 등록된 날짜입니다.
-          </p>
-
-          <!-- Quick Date Presets -->
-          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
-            <button type="button" data-preset="all" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">전체</button>
-            <button type="button" data-preset="7d" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">최근 7일</button>
-            <button type="button" data-preset="30d" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">최근 30일</button>
-            <button type="button" data-preset="dec" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">12월</button>
-            <button type="button" data-preset="nov" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">11월</button>
-          </div>
-        </div>
-
-        <!-- Tag Cloud Filter -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-              <i data-lucide="tags" class="w-4 h-4 text-indigo-600"></i>
-              <span>기사 태그 모아보기</span>
-            </h3>
-            <button id="btnClearTag" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition hidden">태그 해제</button>
-          </div>
-          <div id="tagCloud" class="flex flex-wrap gap-1.5 max-h-56 overflow-y-auto scrollbar-thin pr-1"></div>
-        </div>
-      </aside>
-
-      <!-- Right Main Area: Search, Categories, View Switch & Article Cards -->
-      <section class="lg:col-span-8 xl:col-span-9 space-y-4">
-        <!-- Toolbar: Search + Quick Toggles + View Mode -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-3">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="searchInput" type="text" placeholder="기사 제목, 요약, 언론사, #태그 검색..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 focus:bg-white transition" />
-            </div>
-            <div class="flex items-center gap-2 shrink-0 flex-wrap">
-              <button id="btnToggleUnreviewed" type="button" class="px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
-                미완료만
-              </button>
-              <button id="btnToggleBookmarked" type="button" class="px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
-                중요만
-              </button>
-              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                <button id="btnViewList" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">목록 뷰</button>
-                <button id="btnViewGrouped" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">카테고리별</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category Pills -->
-          <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin"></div>
-
-          <!-- Active Filters Summary -->
-          <div id="activeFiltersBar" class="hidden flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
-            <span class="text-slate-500 font-medium">적용된 필터:</span>
-            <div id="activeFilterChips" class="flex flex-wrap gap-1.5"></div>
-            <button id="btnResetAllFilters" type="button" class="ml-auto text-indigo-600 hover:text-indigo-800 font-semibold">전체 초기화</button>
-          </div>
-        </div>
-
-        <!-- Articles Container -->
-        <div id="articlesContainer" class="space-y-3"></div>
-      </section>
+    <!-- Active Filter Chips (only when search/tag/range active) -->
+    <div id="activeFiltersBar" class="hidden flex-wrap items-center gap-1.5 px-0.5 text-xs">
+      <div id="activeFilterChips" class="flex flex-wrap gap-1.5"></div>
+      <button id="btnResetAllFilters" type="button" class="ml-auto text-xs font-semibold brand-text hover:underline">초기화</button>
     </div>
+
+    <!-- Article Accordion List -->
+    <div id="articlesContainer" class="space-y-2.5"></div>
+
+    <!-- Quick Reference Channels Footer -->
+    <footer class="pt-4 pb-6 border-t border-[#e9e7e4] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+      <span class="font-medium">주요 검색 채널</span>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="https://news.google.com/search?q=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80&hl=ko&gl=KR&ceid=KR%3Ako" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
+          Google 뉴스 <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+        <a href="https://search.naver.com/search.naver?where=news&query=%EC%9D%B8%EC%82%AC%EB%85%B8%EB%AC%B4+%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80+%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
+          네이버 뉴스 <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+        <a href="https://www.moel.go.kr/news/enews/report/enewsList.do" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-neutral-400 text-neutral-700 transition inline-flex items-center gap-1">
+          고용노동부 <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+        <a href="https://www.worklaw.co.kr/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e4e0] hover:border-[#7c0a24] text-neutral-700 transition inline-flex items-center gap-1">
+          노동법률 <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </footer>
   </main>
 
+  <!-- Full Calendar Date Range Modal -->
+  <div id="modalCalendar" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-xl border border-[#eceae6] space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-4 h-4 brand-text"></i>
+          <span>스크랩·배포일 기간 선택</span>
+        </h3>
+        <button type="button" data-close-modal="modalCalendar" class="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-3 py-2 rounded-xl bg-neutral-50 border border-[#eceae6] text-xs flex items-center justify-between">
+        <span class="text-neutral-500">선택 기간</span>
+        <span id="modalSelectedRange" class="font-semibold text-neutral-900">전체 기간</span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <button id="btnPrevMonth" type="button" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600" aria-label="이전 달">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <span id="calendarMonthLabel" class="text-sm font-bold text-neutral-900">2026년 12월</span>
+        <button id="btnNextMonth" type="button" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600" aria-label="다음 달">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="calendar-grid text-center text-[11px] font-semibold text-neutral-400">
+        <div class="text-rose-400">일</div>
+        <div>월</div>
+        <div>화</div>
+        <div>수</div>
+        <div>목</div>
+        <div>금</div>
+        <div class="text-sky-500">토</div>
+      </div>
+
+      <div id="calendarDays" class="calendar-grid text-xs"></div>
+
+      <p class="text-[11px] text-neutral-400">
+        시작일과 종료일을 차례로 클릭하세요. 점(•)은 기사가 스크랩·배포된 날짜입니다.
+      </p>
+
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-100">
+        <button type="button" data-preset="all" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">전체</button>
+        <button type="button" data-preset="7d" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">최근 7일</button>
+        <button type="button" data-preset="30d" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">최근 30일</button>
+        <button type="button" data-close-modal="modalCalendar" class="ml-auto px-3.5 py-1 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#64081d]">적용</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Add Article Modal -->
-  <div id="modalAddArticle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+  <div id="modalAddArticle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#eceae6] max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold text-slate-900">새 HR·노무 기사 추가</h3>
-        <button type="button" data-close-modal="modalAddArticle" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+        <h3 class="text-base font-bold text-neutral-900">새 HR·노무 기사 추가</h3>
+        <button type="button" data-close-modal="modalAddArticle" class="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="formAddArticle" class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">기사 제목 *</label>
-          <input id="inputTitle" type="text" required placeholder="예: 2027년 최저임금 및 통상임금 실무 가이드" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold text-neutral-700 mb-1">기사 제목 *</label>
+          <input id="inputTitle" type="text" required placeholder="예: 2027년 통상임금 실무 가이드" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1">언론사 / 출처 *</label>
+            <input id="inputSource" type="text" required placeholder="예: 매일노동뉴스" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1">기사 발행일 *</label>
+            <input id="inputDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1">스크랩·배포일 *</label>
+            <input id="inputScrapedDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">언론사 / 출처 *</label>
-            <input id="inputSource" type="text" required placeholder="예: 매일노동뉴스" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">발행일 *</label>
-            <input id="inputDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">카테고리 *</label>
-            <select id="inputCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+            <label class="block text-xs font-semibold text-neutral-700 mb-1">카테고리 *</label>
+            <select id="inputCategory" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24] bg-white">
               <option value="법령·제도">법령·제도</option>
+              <option value="노무사건">노무사건</option>
               <option value="보상·근로시간">보상·근로시간</option>
               <option value="판례·분쟁">판례·분쟁</option>
-              <option value="노무사건">노무사건</option>
               <option value="HR테크·AI">HR테크·AI</option>
               <option value="조직·인재">조직·인재</option>
               <option value="채용·시장">채용·시장</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">태그 (쉼표로 구분)</label>
-            <input id="inputTags" type="text" placeholder="예: 포괄임금제, 연차휴가" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label class="block text-xs font-semibold text-neutral-700 mb-1">주제 태그 (쉼표로 구분)</label>
+            <input id="inputTags" type="text" placeholder="예: 근로기준법, 임금체불" class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">기사 원문 URL</label>
-          <input id="inputUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold text-neutral-700 mb-1">기사 원문 URL</label>
+          <input id="inputUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">핵심 요약 *</label>
-          <textarea id="inputSummary" rows="3" required placeholder="실무에 미치는 영향과 핵심 내용을 요약하세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <label class="block text-xs font-semibold text-neutral-700 mb-1">핵심 요약 *</label>
+          <textarea id="inputSummary" rows="3" required placeholder="실무에 미치는 영향과 핵심 내용을 요약하세요." class="w-full px-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="modalAddArticle" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">저장하기</button>
+          <button type="button" data-close-modal="modalAddArticle" class="px-4 py-2 rounded-full text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-700">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white">저장하기</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- JSON Backup / Restore Modal -->
-  <div id="modalData" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 space-y-4">
+  <div id="modalData" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#eceae6] space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">기사 데이터 JSON 백업 / 복원</h3>
-        <button type="button" data-close-modal="modalData" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+        <h3 class="text-base font-bold text-neutral-900">기사 데이터 JSON 백업 / 누적 불러오기</h3>
+        <button type="button" data-close-modal="modalData" class="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        현재 리뷰 체크, 메모, 추가한 기사와 태그를 JSON 파일로 다운로드하거나, GitHub 저장소에서 관리하는 JSON 데이터를 붙여넣어 복원할 수 있습니다.
+      <p class="text-xs text-neutral-600 leading-relaxed">
+        새 날짜 JSON을 붙여넣어 불러오면 기존 기사를 유지한 채 중복 없이 누적됩니다. (`scrapedDate`가 없으면 오늘 날짜가 자동 지정됩니다.)
       </p>
       <div class="flex flex-wrap gap-2">
-        <button id="btnDownloadJson" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">
+        <button id="btnDownloadJson" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>JSON 파일 다운로드</span>
         </button>
-        <button id="btnResetDefaultData" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+        <button id="btnResetDefaultData" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span>초기 10개 기사로 복원</span>
+          <span>초기 기사로 복원</span>
         </button>
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-700 mb-1">JSON 붙여넣기 후 불러오기</label>
-        <textarea id="jsonImportArea" rows="5" placeholder='[{"id": "...", "title": "...", ...}]' class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <label class="block text-xs font-semibold text-neutral-700 mb-1">JSON 붙여넣기 후 누적 추가</label>
+        <textarea id="jsonImportArea" rows="5" placeholder='[{"id": "...", "title": "...", ...}]' class="w-full px-3 py-2 rounded-xl border border-neutral-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#7c0a24]/25 focus:border-[#7c0a24]"></textarea>
         <div class="flex justify-end mt-2">
-          <button id="btnImportJson" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white">JSON 적용하기</button>
+          <button id="btnImportJson" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 hover:bg-black text-white">JSON 누적 적용</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- GitHub Pages Deployment Guide Modal -->
-  <div id="modalGithub" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 space-y-3">
+  <div id="modalGithub" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#eceae6] space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+        <h3 class="text-base font-bold text-neutral-900 flex items-center gap-2">
           <i data-lucide="github" class="w-4 h-4"></i>
-          <span>GitHub Pages에 올리는 방법</span>
+          <span>GitHub Pages 자동화 운영 방법</span>
         </h3>
-        <button type="button" data-close-modal="modalGithub" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+        <button type="button" data-close-modal="modalGithub" class="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 leading-relaxed">
-        <li><strong>파일 이름 변경:</strong> 이 HTML 파일을 다운로드해 <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono">index.html</code>로 저장합니다.</li>
-        <li><strong>GitHub 저장소 업로드:</strong> 새 Public Repository(예: <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono">hr-daily-review</code>)를 만들고 <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono">index.html</code>을 업로드(Push)합니다.</li>
-        <li><strong>GitHub Pages 활성화:</strong> 저장소의 <strong>Settings → Pages → Branch: main / (root)</strong> 선택 후 Save하면 고유 URL이 즉시 생성됩니다.</li>
-        <li><strong>매일 자동 업데이트 팁:</strong> GitHub Actions 스케줄러로 매일 아침 RSS/뉴스 API를 수집해 <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono">articles.json</code>을 커밋하도록 연결하면 팀 전체가 매일 최신 10개 기사를 리뷰할 수 있습니다.</li>
+      <ol class="list-decimal list-inside space-y-2 text-xs text-neutral-700 leading-relaxed">
+        <li>함께 제공된 ZIP의 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">index.html</code>과 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">scripts/fetch_hr_news.py</code>를 저장소에 업로드합니다.</li>
+        <li><strong>Actions → New workflow → set up a workflow yourself</strong>에서 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">daily-update.yml</code>을 생성하면 숨김 폴더 제한 없이 워크플로우가 등록됩니다.</li>
+        <li>매일 오전 7시(KST)마다 전일 07:00~당일 07:00 기사가 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">HR+</code> 등 오탐 제외 후 <code class="px-1.5 py-0.5 rounded bg-neutral-100 font-mono">articles.json</code>에 누적됩니다.</li>
       </ol>
       <div class="flex justify-end pt-1">
-        <button type="button" data-close-modal="modalGithub" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">확인</button>
+        <button type="button" data-close-modal="modalGithub" class="px-4 py-2 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#64081d]">확인</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2 rounded-full bg-neutral-900 text-white text-xs font-medium shadow-lg whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
     <span id="toastMsg">완료되었습니다.</span>
   </div>
 
   <script>
-    const STORAGE_KEY = 'hr_labor_daily_review_20261214';
+    const STORAGE_KEY = 'hr_labor_daily_review_v2';
+    const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+    const CATEGORIES = ['전체', '법령·제도', '노무사건', '보상·근로시간', '판례·분쟁', 'HR테크·AI', '조직·인재', '채용·시장'];
 
-    const CATEGORIES = ['전체', '법령·제도', '보상·근로시간', '판례·분쟁', '노무사건', 'HR테크·AI', '조직·인재', '채용·시장'];
-
-    const CATEGORY_STYLES = {
-      '법령·제도': 'bg-indigo-50 text-indigo-700 border-indigo-200',
-      '보상·근로시간': 'bg-amber-50 text-amber-800 border-amber-200',
-      '판례·분쟁': 'bg-rose-50 text-rose-700 border-rose-200',
-      '노무사건': 'bg-orange-50 text-orange-800 border-orange-200',
-      'HR테크·AI': 'bg-cyan-50 text-cyan-800 border-cyan-200',
-      '조직·인재': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      '채용·시장': 'bg-violet-50 text-violet-700 border-violet-200'
+    const CATEGORY_META = {
+      '법령·제도': { badge: 'bg-violet-50 text-violet-700', num: 'text-violet-700' },
+      '노무사건': { badge: 'bg-orange-50 text-orange-700', num: 'text-orange-700' },
+      '보상·근로시간': { badge: 'bg-amber-50 text-amber-800', num: 'text-amber-700' },
+      '판례·분쟁': { badge: 'bg-rose-50 text-rose-700', num: 'text-[#8a0d2b]' },
+      'HR테크·AI': { badge: 'bg-sky-50 text-sky-700', num: 'text-sky-700' },
+      '조직·인재': { badge: 'bg-emerald-50 text-emerald-700', num: 'text-emerald-700' },
+      '채용·시장': { badge: 'bg-indigo-50 text-indigo-700', num: 'text-indigo-700' }
     };
 
     const INITIAL_ARTICLES = [
+      {
+        id: 'art-20261216-1',
+        title: "[단독] 與 의총서 나온 '정년연장 반대' 목소리...'청년 일자리 급감'",
+        source: '머니투데이',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: '법령·제도',
+        tags: ['정년연장', '청년일자리', '고령자고용'],
+        summary: '여당 의원총회에서 법정 정년연장 추진 시 청년 일자리 급감이 우려된다는 반대 의견이 제기되며 연내 정년연장 입법 논의의 변수로 부상함.',
+        url: 'https://www.mt.co.kr/politics/2026/12/15/2026121515110286683',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
+      {
+        id: 'art-20261216-2',
+        title: '김영훈 노동부 장관 "DL이앤씨 심야소집, 직장 내 괴롭힘 소지"',
+        source: '파이낸셜포스트',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: '노무사건',
+        tags: ['직장내괴롭힘', '강제근로금지', '임금체불'],
+        summary: '고용노동부 장관이 DL그룹 오너의 심야 직원 소집 사태에 대해 직장 내 괴롭힘, 강제근로 금지 위반 및 임금체불 소지가 있다고 언급함.',
+        url: 'https://www.financialpost.co.kr/news/articleView.html?idxno=307070',
+        reviewed: false,
+        bookmarked: true,
+        memo: ''
+      },
+      {
+        id: 'art-20261216-3',
+        title: "‘퇴직금 미지급 혐의’ 쿠팡CFS 전·현직 대표 1심 선고",
+        source: '조선비즈',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: '노무사건',
+        tags: ['퇴직금미지급', '일용직근로자', '취업규칙'],
+        summary: '일용직 근로자에게 주 15시간 미만 기간 발생 시 계속근로기간을 초기화하는 규정을 적용해 퇴직금을 미지급한 혐의로 기소된 쿠팡CFS 전·현직 대표의 1심 선고가 진행됨.',
+        url: 'https://biz.chosun.com/topics/law_firm/2026/12/16/BNAA4P2JTFGDLCAKXAHTSNU4QA/',
+        reviewed: false,
+        bookmarked: true,
+        memo: ''
+      },
+      {
+        id: 'art-20261216-4',
+        title: "'AI로 해고' 금지·근무시간 외 연락 거부 보장…EU 새 규정 추진",
+        source: '연합뉴스',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: 'HR테크·AI',
+        tags: ['AI해고금지', '연결되지않을권리', '재택근무'],
+        summary: 'EU가 AI에 의한 해고 금지, 근무시간 외 업무 연락 거부권 보장, 재택근무의 직장 범주 포함 등을 담은 새로운 노동 규정을 추진함.',
+        url: 'https://www.yna.co.kr/view/AKR20261216001900098',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
+      {
+        id: 'art-20261216-5',
+        title: 'AI 노무관리 확산에 “노동권 보호 입법 필요”',
+        source: '매일노동뉴스',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: 'HR테크·AI',
+        tags: ['AI노무관리', '알고리즘인사', '인사평가'],
+        summary: '채용·평가 등 개인의 권리·의무에 중대한 영향을 미치는 영역에서 AI 노무관리가 확산됨에 따라 노동권 보호 입법이 필요하다는 의견이 제기됨.',
+        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238267',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
+      {
+        id: 'art-20261216-6',
+        title: '퇴직연금 중도인출 증가, 사유 1위는 주택구입',
+        source: '매일노동뉴스',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: '보상·근로시간',
+        tags: ['퇴직연금', '중도인출', '복리후생'],
+        summary: '퇴직연금 중도인출이 증가하는 가운데 사유 1위가 주택구입으로 나타나 사내 퇴직연금 운영 및 중도인출 요건 안내 점검이 필요함.',
+        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238269',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
+      {
+        id: 'art-20261216-7',
+        title: '[속보] 11월 취업자 9만4000명 증가… 청년 취업자 49개월째 감소',
+        source: '조선비즈',
+        date: '2026-12-16',
+        scrapedDate: '2026-12-16',
+        category: '채용·시장',
+        tags: ['고용동향', '청년고용', '채용시장'],
+        summary: '11월 취업자 증가 폭이 9만 4,000명으로 4개월 만에 10만 명을 밑돌았으며, 청년 취업자 수는 49개월 연속 감소세를 기록함.',
+        url: 'https://biz.chosun.com/policy/policy_sub/2026/12/16/3PJDCXRLP5H5RNXSA43XJSEK4A/',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
+      {
+        id: 'art-20261215-1',
+        title: '건설현장 일용직도 휴일·연차수당 보장…법 개정안 발의',
+        source: '뉴시스',
+        date: '2026-12-15',
+        scrapedDate: '2026-12-15',
+        category: '법령·제도',
+        tags: ['근로기준법', '연차수당', '일용직'],
+        summary: '내년도 건설현장 임금구분지급제 시행을 앞두고 건설 일용직의 유급휴일·연차수당을 도급금액 산출내역서에 별도 계상해 실질 보장하는 법 개정안이 발의됨.',
+        url: 'https://www.newsis.com/view/NISX20261214_0003908582?pc_view=1',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
+      {
+        id: 'art-20261215-2',
+        title: '“반도체 성과급 막겠다” 법적 대응 예고… 내년 임단협 앞둔 삼성전자',
+        source: '조선일보',
+        date: '2026-12-15',
+        scrapedDate: '2026-12-15',
+        category: '보상·근로시간',
+        tags: ['성과급', '임단협', '노사관계'],
+        summary: '내년 임금·단체협약 교섭을 앞두고 교섭 창구 단일화 협의가 시작된 가운데, 반도체 성과급 산정·지급 방식을 둘러싼 노조의 법적 대응 예고로 갈등이 고조됨.',
+        url: 'https://www.chosun.com/economy/tech_it/2026/12/15/WC7JWFJ6VZF2NNEL7S6EKEUBSY/',
+        reviewed: false,
+        bookmarked: false,
+        memo: ''
+      },
       {
         id: 'art-20261214-1',
         title: '[단독] 크린토피아 세탁공장 여성만 저임금, 법원 “성차별”',
         source: '매일노동뉴스',
         date: '2026-12-14',
+        scrapedDate: '2026-12-14',
         category: '판례·분쟁',
-        tags: ['남녀고용평등법', '동일가치노동', '임금차별', '통상임금'],
-        summary: '법원은 세탁공장 여성노동자에게 남성 설비배송 직군보다 낮은 기본급 급여표를 적용해 수당·상여금·통상임금 차이를 초래한 것은 남녀고용평등법상 성차별이라며 노동위 시정명령을 유지함.',
+        tags: ['남녀고용평등법', '임금차별', '통상임금'],
+        summary: '법원은 세탁공장 여성노동자에게 남성 설비배송 직군보다 낮은 기본급 급여표를 적용한 것은 남녀고용평등법상 성차별이라며 노동위 시정명령을 유지함.',
         url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238218',
-        reviewed: false,
-        bookmarked: true,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-2',
-        title: '[단독-최대 800만원 삭감] 도로공사 현장지원직의 서러운 임금피크제',
-        source: '매일노동뉴스',
-        date: '2026-12-14',
-        category: '보상·근로시간',
-        tags: ['임금피크제', '무기계약직', '저임금', '기본급'],
-        summary: '한국도로공사가 저임금 무기계약직인 현장지원직 250여 명에게도 임금피크제를 적용해 기본급 20%를 삭감(연 최대 796만 원 감소)한 사실이 확인돼 정부 저임금 적용 제외 권고 위반 논란이 제기됨.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238221',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-3',
-        title: '내년 교섭의제 ‘AI 도입시 노조 참여권’ 뜰까',
-        source: '매일노동뉴스',
-        date: '2026-12-14',
-        category: 'HR테크·AI',
-        tags: ['AI도입', '노사교섭', '단체협약', '노란봉투법'],
-        summary: 'AI 확산과 산업구조 재편에 따라 2027년 노사 교섭에서 신기술·AI 도입 시 노조의 사전 참여권과 고용·직무전환 합의가 핵심 의제로 부상할 전망.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238230',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-4',
-        title: '내가 가르친 AI가 내 자리에 앉는다면',
-        source: '매일노동뉴스',
-        date: '2026-12-14',
-        category: 'HR테크·AI',
-        tags: ['AI학습데이터', '암묵지', '고용보장', '직무전환'],
-        summary: '근로자의 업무 기록과 숙련 암묵지가 AI 학습 데이터로 활용되는 가운데, 데이터 제공 동의·이익 배분(직무발명 원리 준용)·고용보장 기준을 단체협약과 법제도로 정립해야 한다는 지적.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238235',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-5',
-        title: '‘월급 500만원’ 넘으면 더 불안…직장인 3명 중 1명, 구조조정 불안',
-        source: '머니투데이',
-        date: '2026-12-14',
-        category: '조직·인재',
-        tags: ['구조조정', '경영상해고', '고용불안', '근로자대표'],
-        summary: '직장인 3명 중 1명이 구조조정 불안을 느끼고 있으며, 절반 이상(51.4%)이 경영상 해고 요건 강화 및 노조·근로자대표 사전 협의·동의 의무화가 필요하다고 응답함.',
-        url: 'https://www.mt.co.kr/society/2026/12/14/2026121408034452776',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-6',
-        title: '직장인 5명 중 1명 “회사서 구조조정 추진 중”',
-        source: '매일노동뉴스',
-        date: '2026-12-14',
-        category: '채용·시장',
-        tags: ['구조조정', '희망퇴직', '인력감축', '고용동향'],
-        summary: '국내 직장인 5명 중 1명이 현재 소속 회사에서 구조조정이 추진 중이라고 응답하며 연말 인력 운영 및 고용안정 이슈가 확대되고 있음.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238223',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-7',
-        title: '3연임 양경수 민주노총 위원장, 사회적 대화 재추진 공식화',
-        source: '매일노동뉴스',
-        date: '2026-12-14',
-        category: '판례·분쟁',
-        tags: ['민주노총', '사회적대화', '정년연장', '노사관계'],
-        summary: '직선제 첫 3선에 성공한 양경수 민주노총 위원장이 대의원대회를 거쳐 사회적 교섭 재추진을 공식화하며, 정년연장과 청년 일자리 분리 대응 기조를 밝힘.',
-        url: 'https://www.labortoday.co.kr/news/articleView.html?idxno=238220',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-8',
-        title: '[알쏭달쏭 노무상식] 휴직자 조기 복직에 따른 대체인력 중도 해지 가능할까?',
-        source: '국토매일',
-        date: '2026-12-14',
-        category: '법령·제도',
-        tags: ['대체인력', '기간제근로자', '조기복직', '근로계약'],
-        summary: '휴직자의 조기 복직만을 사유로 기간제 대체인력의 근로계약을 만료 전 일방 해지할 수 없으며, 당사자 합의 등 별도 사정이 없는 한 약정 기간까지 유지해야 함.',
-        url: 'http://www.pmnews.co.kr/125049',
-        reviewed: false,
-        bookmarked: true,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-9',
-        title: '73년만에 "노동감독관 직무집행법" 제정…"직무·권한 체계화"',
-        source: '구미뉴스',
-        date: '2026-12-14',
-        category: '법령·제도',
-        tags: ['노동감독관', '30인미만사업장', '예방감독', '산업안전'],
-        summary: '근로감독관에서 노동감독관으로 명칭을 변경하고 서울·경기 등 5개 지자체 지방노동감독관 30명이 30인 미만 사업장 332곳을 대상으로 예방 중심 감독에 착수함.',
-        url: 'https://www.guminews.net/news/articleView.html?idxno=18100',
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
-      },
-      {
-        id: 'art-20261214-10',
-        title: '위험성평가의 길잡이, 사업장 안내서 배포 (12월 14일 배포)',
-        source: '고용노동부 보도자료',
-        date: '2026-12-14',
-        category: '법령·제도',
-        tags: ['위험성평가', '산업안전보건', '노동자대표', '과태료'],
-        summary: '고용노동부와 안전보건공단이 12월 14일 노동자대표 참여 의무 신설과 내년 과태료 적용 대비 체크포인트를 담은 2027 제도 개편 반영 위험성평가 안내서를 전면 개정 배포함.',
-        url: 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20395',
         reviewed: false,
         bookmarked: false,
         memo: ''
       }
     ];
 
-    const state = {
-      articles: [],
-      selectedCategory: '전체',
-      selectedTag: null,
-      searchQuery: '',
-      dateRange: { start: null, end: null },
-      calendarYear: 2026,
-      calendarMonth: 11,
-      selectingStep: 'start',
-      viewMode: 'list',
-      onlyUnreviewed: false,
-      onlyBookmarked: false
-    };
-
-    function loadArticles() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
-          }
-        }
-      } catch (e) {
-        // Ignore storage errors in sandboxed iframes
-      }
-      return JSON.parse(JSON.stringify(INITIAL_ARTICLES));
+    function fmtDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function saveArticles() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.articles));
-      } catch (e) {
-        // Ignore storage errors
-      }
+    function parseDateLocal(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMsg');
-      toastMsg.textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2600);
+    function getMonday(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay();
+      const diff = (day === 0 ? -6 : 1 - day);
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function formatKoreanDateLabel(dateStr) {
+      const dt = parseDateLocal(dateStr);
+      return `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WEEKDAYS_KO[dt.getDay()]})`;
+    }
+
+    function getTodayStr() {
+      return fmtDate(new Date());
+    }
+
+    function getScrapedDate(a) {
+      return (a && (a.scrapedDate || a.date)) || getTodayStr();
+    }
+
+    function getSourceDomain(source) {
+      return String(source || '').trim();
     }
 
     function escapeHtml(str) {
@@ -568,60 +566,162 @@
         .replace(/'/g, '&#39;');
     }
 
+    const state = {
+      articles: [],
+      selectedCategory: '전체',
+      selectedTag: null,
+      searchQuery: '',
+      dateRange: { start: null, end: null },
+      weekStart: getMonday(new Date()),
+      calendarYear: new Date().getFullYear(),
+      calendarMonth: new Date().getMonth(),
+      selectingStep: 'start',
+      viewMode: 'list',
+      onlyUnreviewed: false,
+      onlyBookmarked: false,
+      expandedIds: new Set()
+    };
+
+    function loadArticles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_ARTICLES));
+    }
+
+    function saveArticles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.articles));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2400);
+    }
+
     function getFilteredArticles() {
       return state.articles
         .filter((a) => {
           if (state.selectedCategory !== '전체' && a.category !== state.selectedCategory) return false;
-          if (state.selectedTag && !a.tags.includes(state.selectedTag)) return false;
+          if (state.selectedTag && !(a.tags || []).includes(state.selectedTag)) return false;
           if (state.onlyUnreviewed && a.reviewed) return false;
           if (state.onlyBookmarked && !a.bookmarked) return false;
-          if (state.dateRange.start && a.date < state.dateRange.start) return false;
-          if (state.dateRange.end && a.date > state.dateRange.end) return false;
+          const sd = getScrapedDate(a);
+          if (state.dateRange.start && sd < state.dateRange.start) return false;
+          if (state.dateRange.end && sd > state.dateRange.end) return false;
           if (state.searchQuery.trim()) {
             const q = state.searchQuery.trim().toLowerCase();
-            const hay = `${a.title} ${a.source} ${a.summary} ${a.category} ${a.tags.join(' ')}`.toLowerCase();
+            const hay = `${a.title} ${a.source} ${a.summary} ${a.category} ${(a.tags || []).join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         })
-        .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+        .sort((a, b) => {
+          const da = getScrapedDate(a);
+          const db = getScrapedDate(b);
+          if (da !== db) return da < db ? 1 : -1;
+          return (a.date || '') < (b.date || '') ? 1 : (a.date || '') > (b.date || '') ? -1 : 0;
+        });
     }
 
-    function renderStats() {
-      const total = state.articles.length;
-      const reviewed = state.articles.filter((a) => a.reviewed).length;
-      const bookmarked = state.articles.filter((a) => a.bookmarked).length;
-      const memos = state.articles.filter((a) => a.memo && a.memo.trim().length > 0).length;
-      const pct = total > 0 ? Math.round((reviewed / total) * 100) : 0;
+    function getPeriodTitle() {
+      const { start, end } = state.dateRange;
+      if (start && end && start === end) return formatKoreanDateLabel(start);
+      if (start && end) return `${formatKoreanDateLabel(start)} ~ ${formatKoreanDateLabel(end)}`;
+      if (start) return `${formatKoreanDateLabel(start)} ~`;
+      return '전체 기간';
+    }
 
-      document.getElementById('summaryHeadline').textContent = `오늘의 리뷰 현황: ${reviewed} / ${total}건 완료 (${pct}%)`;
-      document.getElementById('statReviewed').textContent = `완료 ${reviewed}`;
-      document.getElementById('statBookmarked').textContent = `중요 ${bookmarked}`;
-      document.getElementById('statMemos').textContent = `메모 ${memos}`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
+    function renderWeekStrip() {
+      const container = document.getElementById('weekStrip');
+      const scrapedDates = new Set(state.articles.map((a) => getScrapedDate(a)));
+      const cells = [];
+
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(state.weekStart.getFullYear(), state.weekStart.getMonth(), state.weekStart.getDate() + i);
+        const dateStr = fmtDate(dt);
+        const weekday = WEEKDAYS_KO[dt.getDay()];
+        const hasArticle = scrapedDates.has(dateStr);
+
+        const isSingle = state.dateRange.start === dateStr && state.dateRange.end === dateStr;
+        const inRange = state.dateRange.start && state.dateRange.end && dateStr >= state.dateRange.start && dateStr <= state.dateRange.end;
+
+        let cardCls = hasArticle
+          ? 'bg-neutral-100/80 text-neutral-900 hover:bg-neutral-200/70'
+          : 'bg-neutral-50 text-neutral-400 hover:bg-neutral-100';
+        let dotCls = hasArticle ? 'bg-[#7c0a24]' : 'bg-transparent';
+
+        if (isSingle) {
+          cardCls = 'brand-bg text-white shadow-sm';
+          dotCls = hasArticle ? 'bg-white' : 'bg-transparent';
+        } else if (inRange) {
+          cardCls = 'bg-[#fdf2f4] text-[#7c0a24] border border-[#ecc4cc]';
+          dotCls = hasArticle ? 'bg-[#7c0a24]' : 'bg-transparent';
+        }
+
+        cells.push(`
+          <button type="button" data-week-date="${dateStr}" class="week-day-btn rounded-xl py-2 sm:py-2.5 px-0.5 flex flex-col items-center justify-center gap-0.5 transition ${cardCls}">
+            <span class="text-[10px] sm:text-[11px] font-medium opacity-80">${weekday}</span>
+            <span class="text-sm sm:text-base font-extrabold leading-tight">${dt.getDate()}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${dotCls}"></span>
+          </button>
+        `);
+      }
+
+      container.innerHTML = cells.join('');
+    }
+
+    function renderPeriodAndStats(filtered) {
+      const periodText = getPeriodTitle();
+      document.getElementById('periodLabel').textContent = periodText;
+      document.getElementById('listHeading').textContent = periodText === '전체 기간' ? '전체 스크랩 기사' : periodText;
+
+      const reviewedInView = filtered.filter((a) => a.reviewed).length;
+      document.getElementById('listSubcount').textContent = `기사 ${filtered.length}건 · 완료 ${reviewedInView}건`;
+      document.getElementById('reviewStatusChip').textContent = `리뷰 ${reviewedInView}/${filtered.length}`;
+
+      const clearBtn = document.getElementById('btnClearPeriod');
+      if (state.dateRange.start || state.dateRange.end) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
     }
 
     function renderCategories() {
       const container = document.getElementById('categoryBar');
+      const baseList = state.articles.filter((a) => {
+        const sd = getScrapedDate(a);
+        if (state.dateRange.start && sd < state.dateRange.start) return false;
+        if (state.dateRange.end && sd > state.dateRange.end) return false;
+        return true;
+      });
+
       const counts = {};
       CATEGORIES.forEach((c) => {
-        counts[c] = c === '전체'
-          ? state.articles.length
-          : state.articles.filter((a) => a.category === c).length;
+        counts[c] = c === '전체' ? baseList.length : baseList.filter((a) => a.category === c).length;
       });
 
       container.innerHTML = CATEGORIES.map((cat) => {
         const active = state.selectedCategory === cat;
-        const baseCls = active
-          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
-        const badgeCls = active
-          ? 'bg-indigo-500 text-white'
-          : 'bg-white text-slate-500 border border-slate-200';
+        const cls = active
+          ? 'bg-neutral-900 text-white border-neutral-900'
+          : 'bg-white text-neutral-800 border-[#e5e3df] hover:border-neutral-400';
+        const cntCls = active ? 'text-neutral-300' : 'text-neutral-400';
+        const showCount = cat !== '전체' && counts[cat] > 0;
         return `
-          <button type="button" data-category="${escapeHtml(cat)}" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${baseCls}">
+          <button type="button" data-category="${escapeHtml(cat)}" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${cls}">
             <span>${escapeHtml(cat)}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[11px] ${badgeCls}">${counts[cat]}</span>
+            ${showCount ? `<span class="text-[11px] font-medium ${cntCls}">${counts[cat]}</span>` : ''}
           </button>
         `;
       }).join('');
@@ -630,9 +730,7 @@
     function renderTagCloud() {
       const tagMap = new Map();
       state.articles.forEach((a) => {
-        a.tags.forEach((t) => {
-          tagMap.set(t, (tagMap.get(t) || 0) + 1);
-        });
+        (a.tags || []).forEach((t) => tagMap.set(t, (tagMap.get(t) || 0) + 1));
       });
       const sorted = Array.from(tagMap.entries()).sort((a, b) => b[1] - a[1]);
       const cloud = document.getElementById('tagCloud');
@@ -641,77 +739,56 @@
       else clearBtn.classList.add('hidden');
 
       if (sorted.length === 0) {
-        cloud.innerHTML = '<span class="text-xs text-slate-400">등록된 태그가 없습니다.</span>';
+        cloud.innerHTML = '<span class="text-xs text-neutral-400">등록된 주제가 없습니다.</span>';
         return;
       }
 
-      cloud.innerHTML = sorted.map(([tag, cnt]) => {
+      cloud.innerHTML = sorted.map(([tag]) => {
         const active = state.selectedTag === tag;
         const cls = active
-          ? 'bg-indigo-600 text-white border-indigo-600'
-          : 'bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border-slate-200';
+          ? 'brand-bg text-white border-[#7c0a24]'
+          : 'bg-neutral-100/90 hover:bg-neutral-200/70 text-neutral-700 border-transparent';
         return `
-          <button type="button" data-tag="${escapeHtml(tag)}" class="tag-filter-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${cls}">
-            <span>#${escapeHtml(tag)}</span>
-            <span class="opacity-70 text-[10px]">${cnt}</span>
+          <button type="button" data-tag="${escapeHtml(tag)}" class="tag-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${cls}">
+            # ${escapeHtml(tag)}
           </button>
         `;
       }).join('');
     }
 
-    function renderCalendar() {
+    function renderCalendarModal() {
       const year = state.calendarYear;
       const month = state.calendarMonth;
       document.getElementById('calendarMonthLabel').textContent = `${year}년 ${month + 1}월`;
+      document.getElementById('modalSelectedRange').textContent = getPeriodTitle();
 
-      const rangeTextEl = document.getElementById('selectedRangeText');
-      if (state.dateRange.start && state.dateRange.end) {
-        rangeTextEl.textContent = `${state.dateRange.start} ~ ${state.dateRange.end}`;
-      } else if (state.dateRange.start) {
-        rangeTextEl.textContent = `${state.dateRange.start} ~ (종료일 선택)`;
-      } else {
-        rangeTextEl.textContent = '전체 기간';
-      }
-
-      const articleDates = new Set(state.articles.map((a) => a.date));
+      const scrapedDates = new Set(state.articles.map((a) => getScrapedDate(a)));
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
       const cells = [];
-      for (let i = 0; i < firstDay; i++) {
-        cells.push('<div class="h-8"></div>');
-      }
-
+      for (let i = 0; i < firstDay; i++) cells.push('<div class="h-9"></div>');
       for (let d = 1; d <= daysInMonth; d++) {
-        const mm = String(month + 1).padStart(2, '0');
-        const dd = String(d).padStart(2, '0');
-        const dateStr = `${year}-${mm}-${dd}`;
-        const hasArticle = articleDates.has(dateStr);
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasArticle = scrapedDates.has(dateStr);
+        const isEdge = state.dateRange.start === dateStr || state.dateRange.end === dateStr;
+        const inRange = state.dateRange.start && state.dateRange.end && dateStr > state.dateRange.start && dateStr < state.dateRange.end;
 
-        const isStart = state.dateRange.start === dateStr;
-        const isEnd = state.dateRange.end === dateStr;
-        const inRange = state.dateRange.start && state.dateRange.end &&
-          dateStr > state.dateRange.start && dateStr < state.dateRange.end;
-
-        let btnCls = 'hover:bg-slate-100 text-slate-700';
-        if (isStart || isEnd) {
-          btnCls = 'bg-indigo-600 text-white font-bold shadow-xs';
-        } else if (inRange) {
-          btnCls = 'bg-indigo-100 text-indigo-800 font-semibold';
-        }
+        let cls = 'hover:bg-neutral-100 text-neutral-700';
+        if (isEdge) cls = 'brand-bg text-white font-bold';
+        else if (inRange) cls = 'bg-[#fdf2f4] text-[#7c0a24] font-semibold';
 
         const dot = hasArticle
-          ? `<span class="w-1 h-1 rounded-full ${isStart || isEnd ? 'bg-white' : 'bg-indigo-500'}"></span>`
+          ? `<span class="w-1 h-1 rounded-full ${isEdge ? 'bg-white' : 'bg-[#7c0a24]'}"></span>`
           : '<span class="w-1 h-1"></span>';
 
         cells.push(`
-          <button type="button" data-date="${dateStr}" class="cal-day h-8 rounded-lg flex flex-col items-center justify-center gap-0.5 transition ${btnCls}">
+          <button type="button" data-cal-date="${dateStr}" class="cal-day h-9 rounded-lg flex flex-col items-center justify-center gap-0.5 transition ${cls}">
             <span>${d}</span>
             ${dot}
           </button>
         `);
       }
-
       document.getElementById('calendarDays').innerHTML = cells.join('');
     }
 
@@ -719,27 +796,10 @@
       const bar = document.getElementById('activeFiltersBar');
       const chips = document.getElementById('activeFilterChips');
       const items = [];
-
-      if (state.selectedCategory !== '전체') {
-        items.push({ label: `카테고리: ${state.selectedCategory}`, action: 'clearCategory' });
-      }
-      if (state.selectedTag) {
-        items.push({ label: `태그: #${state.selectedTag}`, action: 'clearTag' });
-      }
-      if (state.dateRange.start || state.dateRange.end) {
-        const s = state.dateRange.start || '...';
-        const e = state.dateRange.end || '...';
-        items.push({ label: `기간: ${s} ~ ${e}`, action: 'clearDates' });
-      }
-      if (state.onlyUnreviewed) {
-        items.push({ label: '미완료만', action: 'clearUnreviewed' });
-      }
-      if (state.onlyBookmarked) {
-        items.push({ label: '중요만', action: 'clearBookmarked' });
-      }
-      if (state.searchQuery.trim()) {
-        items.push({ label: `검색: "${state.searchQuery.trim()}"`, action: 'clearSearch' });
-      }
+      if (state.selectedTag) items.push({ label: `#${state.selectedTag}`, act: 'clearTag' });
+      if (state.onlyUnreviewed) items.push({ label: '미완료만', act: 'clearUnreviewed' });
+      if (state.onlyBookmarked) items.push({ label: '중요만', act: 'clearBookmarked' });
+      if (state.searchQuery.trim()) items.push({ label: `검색: "${state.searchQuery.trim()}"`, act: 'clearSearch' });
 
       if (items.length === 0) {
         bar.classList.add('hidden');
@@ -747,92 +807,95 @@
         chips.innerHTML = '';
         return;
       }
-
       bar.classList.remove('hidden');
       bar.classList.add('flex');
       chips.innerHTML = items.map((it) => `
-        <button type="button" data-clear-action="${it.action}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+        <button type="button" data-clear-action="${it.act}" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#e5e3df] text-neutral-700 hover:bg-neutral-100">
           <span>${escapeHtml(it.label)}</span>
           <i data-lucide="x" class="w-3 h-3"></i>
         </button>
       `).join('');
     }
 
-    function buildArticleCardHtml(a) {
-      const catCls = CATEGORY_STYLES[a.category] || 'bg-slate-100 text-slate-700 border-slate-200';
-      const cardBorder = a.reviewed ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200 bg-white';
-
-      const tagsHtml = a.tags.map((t) => {
-        const isSel = state.selectedTag === t;
-        const tCls = isSel
-          ? 'bg-indigo-600 text-white border-indigo-600'
-          : 'bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border-slate-200';
-        return `
-          <span class="inline-flex items-center rounded-md border text-[11px] font-medium ${tCls}">
-            <button type="button" data-tag="${escapeHtml(t)}" class="tag-filter-btn px-2 py-0.5">#${escapeHtml(t)}</button>
-            <button type="button" data-remove-tag="${escapeHtml(t)}" data-id="${escapeHtml(a.id)}" class="pr-1.5 opacity-60 hover:opacity-100" title="태그 삭제">×</button>
-          </span>
-        `;
-      }).join('');
+    function buildArticleCardHtml(a, idx) {
+      const meta = CATEGORY_META[a.category] || { badge: 'bg-neutral-100 text-neutral-700', num: 'text-neutral-700' };
+      const numStr = String(idx + 1).padStart(2, '0');
+      const expanded = state.expandedIds.has(a.id);
+      const sd = getScrapedDate(a);
+      const tagsHtml = (a.tags || []).map((t) => `
+        <span class="inline-flex items-center rounded-md bg-neutral-100 text-neutral-700 text-[11px] font-medium">
+          <button type="button" data-tag="${escapeHtml(t)}" class="tag-filter-btn px-2 py-0.5"># ${escapeHtml(t)}</button>
+          <button type="button" data-remove-tag="${escapeHtml(t)}" data-id="${escapeHtml(a.id)}" class="pr-1.5 text-neutral-400 hover:text-neutral-700" title="태그 삭제">×</button>
+        </span>
+      `).join('');
 
       return `
-        <article class="rounded-2xl border ${cardBorder} p-4 shadow-xs hover:shadow-md transition" data-article-id="${escapeHtml(a.id)}">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" data-category="${escapeHtml(a.category)}" class="cat-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${catCls}">
-                ${escapeHtml(a.category)}
-              </button>
-              <span class="text-xs font-medium text-slate-500">${escapeHtml(a.source)}</span>
-              <span class="text-xs text-slate-400">•</span>
-              <span class="text-xs font-medium text-slate-500">${escapeHtml(a.date)}</span>
+        <article class="bg-white rounded-2xl border ${a.reviewed ? 'border-emerald-200/80' : 'border-[#eceae6]'} shadow-[0_1px_2px_rgba(0,0,0,0.025)] overflow-hidden transition">
+          <!-- Compact Scannable Header Row -->
+          <button type="button" data-toggle-expand="${escapeHtml(a.id)}" class="w-full text-left px-4 py-3.5 sm:px-5 sm:py-4 flex items-start gap-3.5 hover:bg-neutral-50/70 transition">
+            <span class="text-lg sm:text-xl font-extrabold leading-none pt-0.5 shrink-0 ${meta.num}">${numStr}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center flex-wrap gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${meta.badge}">${escapeHtml(a.category)}</span>
+                <span class="text-xs text-neutral-400 truncate">${escapeHtml(getSourceDomain(a.source))}</span>
+                ${state.dateRange.start !== state.dateRange.end ? `<span class="text-[11px] text-neutral-400">· 배포 ${escapeHtml(sd.slice(5))}</span>` : ''}
+                ${a.bookmarked ? '<span class="text-amber-500 text-xs">★</span>' : ''}
+                ${a.reviewed ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">완료</span>' : ''}
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-bold text-neutral-900 leading-snug break-keep">${escapeHtml(a.title)}</h3>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-toggle-bookmark="${escapeHtml(a.id)}" class="p-1.5 rounded-lg border transition ${a.bookmarked ? 'bg-amber-50 border-amber-200 text-amber-500' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-500'}" title="중요 표시">
-                <i data-lucide="star" class="w-4 h-4 ${a.bookmarked ? 'fill-amber-400' : ''}"></i>
-              </button>
-              <button type="button" data-toggle-review="${escapeHtml(a.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${a.reviewed ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                <span>${a.reviewed ? '리뷰 완료' : '리뷰 체크'}</span>
-              </button>
+            <i data-lucide="${expanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-neutral-400 shrink-0 mt-1"></i>
+          </button>
+
+          <!-- Expanded Detail Body -->
+          ${expanded ? `
+            <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-neutral-100 bg-neutral-50/40 space-y-3">
+              <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">${escapeHtml(a.summary)}</p>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-500">
+                <span class="px-2 py-0.5 rounded bg-white border border-neutral-200">스크랩·배포일: <strong class="text-neutral-800">${escapeHtml(sd)}</strong></span>
+                ${a.date ? `<span class="px-2 py-0.5 rounded bg-white border border-neutral-200">원문 발행일: ${escapeHtml(a.date)}</span>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${tagsHtml}
+                <form data-add-tag-form="${escapeHtml(a.id)}" class="inline-flex items-center">
+                  <input type="text" placeholder="+ 태그 추가" class="w-24 focus:w-32 transition-all px-2 py-0.5 text-[11px] rounded-md border border-dashed border-neutral-300 focus:border-[#7c0a24] focus:outline-none bg-white" />
+                </form>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5 text-neutral-400 shrink-0"></i>
+                <input type="text" data-memo-id="${escapeHtml(a.id)}" value="${escapeHtml(a.memo || '')}" placeholder="실무 메모 / 사내 규정 점검 포인트..." class="flex-1 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-neutral-200 focus:border-[#7c0a24] focus:outline-none text-neutral-800" />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-toggle-review="${escapeHtml(a.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${a.reviewed ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100'}">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                    <span>${a.reviewed ? '리뷰 완료' : '리뷰 체크'}</span>
+                  </button>
+                  <button type="button" data-toggle-bookmark="${escapeHtml(a.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${a.bookmarked ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-100'}">
+                    <i data-lucide="star" class="w-3.5 h-3.5 ${a.bookmarked ? 'fill-amber-400 text-amber-500' : ''}"></i>
+                    <span>중요</span>
+                  </button>
+                </div>
+                ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold brand-bg hover:bg-[#64081d] text-white transition"><span>원문 기사 보기</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+              </div>
             </div>
-          </div>
-
-          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1.5">
-            ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition inline-flex items-start gap-1.5"><span>${escapeHtml(a.title)}</span><i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0 mt-1 text-slate-400"></i></a>` : escapeHtml(a.title)}
-          </h3>
-
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${escapeHtml(a.summary)}</p>
-
-          <!-- Tags + Inline Add Tag -->
-          <div class="flex flex-wrap items-center gap-1.5 mb-3">
-            ${tagsHtml}
-            <form data-add-tag-form="${escapeHtml(a.id)}" class="inline-flex items-center">
-              <input type="text" placeholder="+ 태그 추가" class="w-24 focus:w-32 transition-all px-2 py-0.5 text-[11px] rounded-md border border-dashed border-slate-300 focus:border-indigo-500 focus:outline-none bg-slate-50 focus:bg-white" />
-            </form>
-          </div>
-
-          <!-- HR Action Memo -->
-          <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
-            <i data-lucide="pen-line" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-            <input type="text" data-memo-id="${escapeHtml(a.id)}" value="${escapeHtml(a.memo || '')}" placeholder="실무 적용 메모 / 사내 규정 점검 포인트 입력..." class="flex-1 text-xs bg-transparent focus:bg-slate-50 px-2 py-1 rounded-lg border border-transparent focus:border-slate-200 focus:outline-none text-slate-700 placeholder:text-slate-400" />
-          </div>
+          ` : ''}
         </article>
       `;
     }
 
-    function renderArticles() {
+    function renderArticles(filtered) {
       const container = document.getElementById('articlesContainer');
-      const filtered = getFilteredArticles();
-
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-              <i data-lucide="search-x" class="w-6 h-6"></i>
-            </div>
-            <p class="text-sm font-semibold text-slate-700">선택한 조건에 맞는 기사가 없습니다.</p>
-            <p class="text-xs text-slate-500 mt-1">달력 기간이나 카테고리·태그 필터를 초기화해 보세요.</p>
-            <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">필터 전체 초기화</button>
+          <div class="bg-white rounded-2xl border border-[#eceae6] p-10 text-center">
+            <p class="text-sm font-bold text-neutral-700">선택한 조건에 해당하는 스크랩 기사가 없습니다.</p>
+            <p class="text-xs text-neutral-500 mt-1">다른 날짜(점 표시)를 누르거나 필터를 초기화해 보세요.</p>
+            <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 rounded-full text-xs font-semibold brand-bg text-white hover:bg-[#64081d]">전체 기사 보기</button>
           </div>
         `;
         return;
@@ -845,56 +908,54 @@
           groups[a.category].push(a);
         });
         container.innerHTML = Object.entries(groups).map(([cat, list]) => {
-          const catCls = CATEGORY_STYLES[cat] || 'bg-slate-100 text-slate-700 border-slate-200';
+          const meta = CATEGORY_META[cat] || { badge: 'bg-neutral-100 text-neutral-700' };
           return `
-            <div class="space-y-2.5">
-              <div class="flex items-center gap-2 pt-1">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${catCls}">${escapeHtml(cat)}</span>
-                <span class="text-xs font-semibold text-slate-500">${list.length}건</span>
-                <div class="flex-1 h-px bg-slate-200"></div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 px-0.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${meta.badge}">${escapeHtml(cat)}</span>
+                <span class="text-xs font-medium text-neutral-400">${list.length}건</span>
+                <div class="flex-1 h-px bg-[#e9e7e4]"></div>
               </div>
-              <div class="space-y-3">
-                ${list.map(buildArticleCardHtml).join('')}
+              <div class="space-y-2">
+                ${list.map((a, i) => buildArticleCardHtml(a, i)).join('')}
               </div>
             </div>
           `;
         }).join('');
       } else {
-        container.innerHTML = filtered.map(buildArticleCardHtml).join('');
+        container.innerHTML = filtered.map((a, i) => buildArticleCardHtml(a, i)).join('');
       }
     }
 
     function renderAll() {
-      renderStats();
+      const filtered = getFilteredArticles();
+      renderWeekStrip();
+      renderPeriodAndStats(filtered);
       renderCategories();
       renderTagCloud();
-      renderCalendar();
+      renderCalendarModal();
       renderActiveFilters();
-      renderArticles();
+      renderArticles(filtered);
 
-      const btnUnrev = document.getElementById('btnToggleUnreviewed');
-      btnUnrev.className = state.onlyUnreviewed
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-600 bg-indigo-50 text-indigo-700 transition'
-        : 'px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition';
+      document.getElementById('btnToggleUnreviewed').className = state.onlyUnreviewed
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-neutral-900 bg-neutral-900 text-white transition'
+        : 'px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition';
 
-      const btnBook = document.getElementById('btnToggleBookmarked');
-      btnBook.className = state.onlyBookmarked
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-700 transition'
-        : 'px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition';
+      document.getElementById('btnToggleBookmarked').className = state.onlyBookmarked
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-amber-500 bg-amber-50 text-amber-800 transition'
+        : 'px-2 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e3df] bg-white text-neutral-600 hover:bg-neutral-50 transition';
 
       const btnList = document.getElementById('btnViewList');
       const btnGrouped = document.getElementById('btnViewGrouped');
       if (state.viewMode === 'list') {
-        btnList.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition';
-        btnGrouped.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+        btnList.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-neutral-900 shadow-xs transition';
+        btnGrouped.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium text-neutral-600 hover:text-neutral-900 transition';
       } else {
-        btnGrouped.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition';
-        btnList.className = 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+        btnGrouped.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-neutral-900 shadow-xs transition';
+        btnList.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium text-neutral-600 hover:text-neutral-900 transition';
       }
 
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function resetAllFilters() {
@@ -906,6 +967,7 @@
       state.onlyUnreviewed = false;
       state.onlyBookmarked = false;
       document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
       renderAll();
     }
 
@@ -942,7 +1004,52 @@
       return Promise.resolve();
     }
 
+    // Event delegation
     document.addEventListener('click', (e) => {
+      const weekBtn = e.target.closest('[data-week-date]');
+      if (weekBtn) {
+        const d = weekBtn.getAttribute('data-week-date');
+        if (state.dateRange.start === d && state.dateRange.end === d) {
+          state.dateRange = { start: null, end: null };
+        } else {
+          state.dateRange = { start: d, end: d };
+          const dt = parseDateLocal(d);
+          state.calendarYear = dt.getFullYear();
+          state.calendarMonth = dt.getMonth();
+        }
+        state.selectingStep = 'start';
+        renderAll();
+        return;
+      }
+
+      const calDay = e.target.closest('[data-cal-date]');
+      if (calDay) {
+        const clicked = calDay.getAttribute('data-cal-date');
+        if (state.selectingStep === 'start' || !state.dateRange.start) {
+          state.dateRange = { start: clicked, end: clicked };
+          state.selectingStep = 'end';
+        } else {
+          if (clicked < state.dateRange.start) {
+            state.dateRange = { start: clicked, end: state.dateRange.start };
+          } else {
+            state.dateRange.end = clicked;
+          }
+          state.selectingStep = 'start';
+        }
+        state.weekStart = getMonday(parseDateLocal(clicked));
+        renderAll();
+        return;
+      }
+
+      const expandBtn = e.target.closest('[data-toggle-expand]');
+      if (expandBtn) {
+        const id = expandBtn.getAttribute('data-toggle-expand');
+        if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+        else state.expandedIds.add(id);
+        renderAll();
+        return;
+      }
+
       const catBtn = e.target.closest('.cat-pill');
       if (catBtn) {
         state.selectedCategory = catBtn.getAttribute('data-category');
@@ -964,60 +1071,10 @@
         const tag = removeTagBtn.getAttribute('data-remove-tag');
         const art = state.articles.find((a) => a.id === id);
         if (art) {
-          art.tags = art.tags.filter((t) => t !== tag);
-          if (state.selectedTag === tag && !state.articles.some((x) => x.tags.includes(tag))) {
-            state.selectedTag = null;
-          }
+          art.tags = (art.tags || []).filter((t) => t !== tag);
           saveArticles();
           renderAll();
         }
-        return;
-      }
-
-      const calDay = e.target.closest('.cal-day');
-      if (calDay) {
-        const clicked = calDay.getAttribute('data-date');
-        if (state.selectingStep === 'start' || !state.dateRange.start) {
-          state.dateRange.start = clicked;
-          state.dateRange.end = null;
-          state.selectingStep = 'end';
-        } else {
-          if (clicked < state.dateRange.start) {
-            state.dateRange.end = state.dateRange.start;
-            state.dateRange.start = clicked;
-          } else {
-            state.dateRange.end = clicked;
-          }
-          state.selectingStep = 'start';
-        }
-        renderAll();
-        return;
-      }
-
-      const presetBtn = e.target.closest('.preset-btn');
-      if (presetBtn) {
-        const p = presetBtn.getAttribute('data-preset');
-        if (p === 'all') {
-          state.dateRange = { start: null, end: null };
-        } else if (p === '7d') {
-          state.dateRange = { start: '2026-12-08', end: '2026-12-14' };
-          state.calendarYear = 2026;
-          state.calendarMonth = 11;
-        } else if (p === '30d') {
-          state.dateRange = { start: '2026-11-15', end: '2026-12-14' };
-          state.calendarYear = 2026;
-          state.calendarMonth = 11;
-        } else if (p === 'dec') {
-          state.dateRange = { start: '2026-12-01', end: '2026-12-31' };
-          state.calendarYear = 2026;
-          state.calendarMonth = 11;
-        } else if (p === 'nov') {
-          state.dateRange = { start: '2026-11-01', end: '2026-11-30' };
-          state.calendarYear = 2026;
-          state.calendarMonth = 10;
-        }
-        state.selectingStep = 'start';
-        renderAll();
         return;
       }
 
@@ -1045,34 +1102,51 @@
         return;
       }
 
+      const presetBtn = e.target.closest('.preset-btn');
+      if (presetBtn) {
+        const p = presetBtn.getAttribute('data-preset');
+        if (p === 'all') {
+          state.dateRange = { start: null, end: null };
+        } else if (p === '7d') {
+          const end = new Date();
+          const start = new Date();
+          start.setDate(end.getDate() - 6);
+          state.dateRange = { start: fmtDate(start), end: fmtDate(end) };
+          state.weekStart = getMonday(end);
+        } else if (p === '30d') {
+          const end = new Date();
+          const start = new Date();
+          start.setDate(end.getDate() - 29);
+          state.dateRange = { start: fmtDate(start), end: fmtDate(end) };
+          state.weekStart = getMonday(end);
+        }
+        state.selectingStep = 'start';
+        renderAll();
+        return;
+      }
+
       const clearChip = e.target.closest('[data-clear-action]');
       if (clearChip) {
         const act = clearChip.getAttribute('data-clear-action');
-        if (act === 'clearCategory') state.selectedCategory = '전체';
         if (act === 'clearTag') state.selectedTag = null;
-        if (act === 'clearDates') {
-          state.dateRange = { start: null, end: null };
-          state.selectingStep = 'start';
-        }
         if (act === 'clearUnreviewed') state.onlyUnreviewed = false;
         if (act === 'clearBookmarked') state.onlyBookmarked = false;
         if (act === 'clearSearch') {
           state.searchQuery = '';
           document.getElementById('searchInput').value = '';
+          document.getElementById('mobileSearchInput').value = '';
         }
         renderAll();
         return;
       }
 
-      const closeModalBtn = e.target.closest('[data-close-modal]');
-      if (closeModalBtn) {
-        closeModal(closeModalBtn.getAttribute('data-close-modal'));
+      const closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) {
+        closeModal(closeBtn.getAttribute('data-close-modal'));
         return;
       }
 
-      if (e.target && e.target.id === 'btnEmptyReset') {
-        resetAllFilters();
-      }
+      if (e.target && e.target.id === 'btnEmptyReset') resetAllFilters();
     });
 
     document.addEventListener('submit', (e) => {
@@ -1084,11 +1158,14 @@
         const val = (input.value || '').trim().replace(/^#/, '');
         if (!val) return;
         const art = state.articles.find((a) => a.id === id);
-        if (art && !art.tags.includes(val)) {
-          art.tags.push(val);
-          saveArticles();
-          renderAll();
-          showToast(`#${val} 태그가 추가되었습니다.`);
+        if (art) {
+          art.tags = art.tags || [];
+          if (!art.tags.includes(val)) {
+            art.tags.push(val);
+            saveArticles();
+            renderAll();
+            showToast(`#${val} 주제가 추가되었습니다.`);
+          }
         }
         input.value = '';
       }
@@ -1101,69 +1178,85 @@
         if (art) {
           art.memo = e.target.value;
           saveArticles();
-          renderStats();
         }
       }
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
+      document.getElementById('mobileSearchInput').value = e.target.value;
       renderAll();
+    });
+
+    document.getElementById('mobileSearchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      document.getElementById('searchInput').value = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('btnToggleMobileSearch').addEventListener('click', () => {
+      const wrap = document.getElementById('mobileSearchWrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) {
+        document.getElementById('mobileSearchInput').focus();
+      }
+    });
+
+    document.getElementById('btnPrevWeek').addEventListener('click', () => {
+      state.weekStart.setDate(state.weekStart.getDate() - 7);
+      renderWeekStrip();
+    });
+
+    document.getElementById('btnNextWeek').addEventListener('click', () => {
+      state.weekStart.setDate(state.weekStart.getDate() + 7);
+      renderWeekStrip();
     });
 
     document.getElementById('btnPrevMonth').addEventListener('click', () => {
       state.calendarMonth -= 1;
-      if (state.calendarMonth < 0) {
-        state.calendarMonth = 11;
-        state.calendarYear -= 1;
-      }
-      renderCalendar();
+      if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear -= 1; }
+      renderCalendarModal();
     });
 
     document.getElementById('btnNextMonth').addEventListener('click', () => {
       state.calendarMonth += 1;
-      if (state.calendarMonth > 11) {
-        state.calendarMonth = 0;
-        state.calendarYear += 1;
-      }
-      renderCalendar();
+      if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear += 1; }
+      renderCalendarModal();
     });
 
-    document.getElementById('btnClearDates').addEventListener('click', () => {
+    document.getElementById('btnOpenCalendar').addEventListener('click', () => openModal('modalCalendar'));
+    document.getElementById('btnClearPeriod').addEventListener('click', () => {
       state.dateRange = { start: null, end: null };
-      state.selectingStep = 'start';
       renderAll();
     });
-
     document.getElementById('btnClearTag').addEventListener('click', () => {
       state.selectedTag = null;
       renderAll();
     });
-
     document.getElementById('btnResetAllFilters').addEventListener('click', resetAllFilters);
+    document.getElementById('btnBrandReset').addEventListener('click', resetAllFilters);
 
     document.getElementById('btnToggleUnreviewed').addEventListener('click', () => {
       state.onlyUnreviewed = !state.onlyUnreviewed;
       renderAll();
     });
-
     document.getElementById('btnToggleBookmarked').addEventListener('click', () => {
       state.onlyBookmarked = !state.onlyBookmarked;
       renderAll();
     });
-
     document.getElementById('btnViewList').addEventListener('click', () => {
       state.viewMode = 'list';
       renderAll();
     });
-
     document.getElementById('btnViewGrouped').addEventListener('click', () => {
       state.viewMode = 'grouped';
       renderAll();
     });
 
     document.getElementById('btnAddArticle').addEventListener('click', () => {
-      document.getElementById('inputDate').value = '2026-12-14';
+      const today = getTodayStr();
+      document.getElementById('inputDate').value = today;
+      document.getElementById('inputScrapedDate').value = today;
       openModal('modalAddArticle');
     });
 
@@ -1172,28 +1265,16 @@
       const title = document.getElementById('inputTitle').value.trim();
       const source = document.getElementById('inputSource').value.trim();
       const date = document.getElementById('inputDate').value;
+      const scrapedDate = document.getElementById('inputScrapedDate').value || getTodayStr();
       const category = document.getElementById('inputCategory').value;
-      const tagsRaw = document.getElementById('inputTags').value;
+      const tags = document.getElementById('inputTags').value.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean);
       const url = document.getElementById('inputUrl').value.trim();
       const summary = document.getElementById('inputSummary').value.trim();
 
-      const tags = tagsRaw
-        .split(',')
-        .map((t) => t.trim().replace(/^#/, ''))
-        .filter(Boolean);
-
       state.articles.unshift({
         id: 'art-' + Date.now(),
-        title,
-        source,
-        date,
-        category,
-        tags,
-        summary,
-        url,
-        reviewed: false,
-        bookmarked: false,
-        memo: ''
+        title, source, date, scrapedDate, category, tags, summary, url,
+        reviewed: false, bookmarked: false, memo: ''
       });
       saveArticles();
       e.target.reset();
@@ -1204,18 +1285,14 @@
 
     document.getElementById('btnCopyBriefing').addEventListener('click', () => {
       const list = getFilteredArticles();
-      const lines = [`# HR·노무 데일리 뉴스 브리핑 (${list.length}건)`];
-      list.forEach((a, idx) => {
-        const status = a.reviewed ? '[리뷰완료]' : '[미완료]';
-        lines.push(`\n${idx + 1}. ${status} [${a.category}] ${a.title} (${a.source}, ${a.date})`);
-        lines.push(`   - 요약: ${a.summary}`);
-        if (a.tags.length) lines.push(`   - 태그: ${a.tags.map((t) => '#' + t).join(' ')}`);
-        if (a.memo && a.memo.trim()) lines.push(`   - 실무 메모: ${a.memo.trim()}`);
-        if (a.url) lines.push(`   - 링크: ${a.url}`);
+      const lines = [`# HR·노무 Issue Brief (${getPeriodTitle()}, ${list.length}건)`];
+      list.forEach((a, i) => {
+        lines.push(`\n${String(i + 1).padStart(2, '0')}. [${a.category}] ${a.title} (${a.source}, 배포 ${getScrapedDate(a)})`);
+        lines.push(`   - ${a.summary}`);
+        if (a.memo && a.memo.trim()) lines.push(`   - 메모: ${a.memo.trim()}`);
+        if (a.url) lines.push(`   - ${a.url}`);
       });
-      copyTextFallback(lines.join('\n')).then(() => {
-        showToast('데일리 브리핑이 클립보드에 복사되었습니다.');
-      });
+      copyTextFallback(lines.join('\n')).then(() => showToast('브리핑이 클립보드에 복사되었습니다.'));
     });
 
     document.getElementById('btnGithubGuide').addEventListener('click', () => openModal('modalGithub'));
@@ -1226,12 +1303,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'hr_labor_articles_2026.json';
+      a.download = 'articles.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('JSON 파일 다운로드가 시작되었습니다.');
+      showToast('articles.json 파일이 저장되었습니다.');
     });
 
     document.getElementById('btnResetDefaultData').addEventListener('click', () => {
@@ -1239,7 +1316,7 @@
       saveArticles();
       closeModal('modalData');
       renderAll();
-      showToast('초기 10개 기사 데이터로 복원되었습니다.');
+      showToast('초기 기사로 복원되었습니다.');
     });
 
     document.getElementById('btnImportJson').addEventListener('click', () => {
@@ -1248,10 +1325,8 @@
       try {
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) throw new Error('Invalid');
-        const existingKeys = new Set(
-          state.articles.map((a) => (a.url ? a.url.trim() : `${a.date}|${a.title}`))
-        );
-        let addedCount = 0;
+        const existingKeys = new Set(state.articles.map((a) => (a.url ? a.url.trim() : `${a.date}|${a.title}`)));
+        let added = 0;
         const incoming = [];
         parsed.forEach((item) => {
           const key = item.url ? item.url.trim() : `${item.date}|${item.title}`;
@@ -1262,19 +1337,18 @@
               bookmarked: false,
               memo: '',
               tags: [],
+              scrapedDate: item.scrapedDate || getTodayStr(),
               ...item
             });
-            addedCount += 1;
+            added += 1;
           }
         });
-        state.articles = [...incoming, ...state.articles].sort((a, b) =>
-          a.date < b.date ? 1 : a.date > b.date ? -1 : 0
-        );
+        state.articles = [...incoming, ...state.articles];
         saveArticles();
         document.getElementById('jsonImportArea').value = '';
         closeModal('modalData');
         renderAll();
-        showToast(`기존 기사 유지 + 신규 ${addedCount}건 누적 (총 ${state.articles.length}건)`);
+        showToast(`신규 ${added}건 누적 완료 (총 ${state.articles.length}건)`);
       } catch (err) {
         showToast('올바른 JSON 배열 형식이 아닙니다.');
       }
@@ -1307,37 +1381,42 @@
       } catch (e) {}
 
       if (remoteList.length > 0 || localList.length > 0) {
-        const mergedMap = new Map();
-        // 1) Keep all locally added/imported articles from localStorage
+        const merged = new Map();
         localList.forEach((item) => {
           const key = item.url ? item.url.trim() : `${item.date}|${item.title}`;
-          mergedMap.set(key, item);
+          merged.set(key, item);
         });
-        // 2) Merge remote articles.json items without dropping local ones
         remoteList.forEach((a) => {
           const key = a.url ? a.url.trim() : `${a.date}|${a.title}`;
           const prev = savedMap[key];
           if (prev) {
-            mergedMap.set(key, {
+            merged.set(key, {
               ...a,
               reviewed: prev.reviewed,
               bookmarked: prev.bookmarked,
               memo: prev.memo,
-              tags: Array.isArray(prev.tags) && prev.tags.length > 0 ? prev.tags : (a.tags || [])
+              tags: Array.isArray(prev.tags) && prev.tags.length > 0 ? prev.tags : (a.tags || []),
+              scrapedDate: a.scrapedDate || prev.scrapedDate || a.date || prev.date
             });
           } else {
-            mergedMap.set(key, a);
+            merged.set(key, a);
           }
         });
-        state.articles = Array.from(mergedMap.values()).sort((a, b) =>
-          a.date < b.date ? 1 : a.date > b.date ? -1 : 0
-        );
+        state.articles = Array.from(merged.values());
         saveArticles();
-        renderAll();
-        return;
+      } else {
+        state.articles = loadArticles();
       }
 
-      state.articles = loadArticles();
+      // 기본 주간 스트립을 가장 최신 스크랩일이 속한 주로 맞춤
+      const dates = state.articles.map((a) => getScrapedDate(a)).sort();
+      if (dates.length > 0) {
+        const latest = parseDateLocal(dates[dates.length - 1]);
+        state.weekStart = getMonday(latest);
+        state.calendarYear = latest.getFullYear();
+        state.calendarMonth = latest.getMonth();
+      }
+
       renderAll();
     }
 
