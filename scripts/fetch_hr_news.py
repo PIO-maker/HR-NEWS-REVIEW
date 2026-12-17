@@ -81,18 +81,27 @@ REQUIRED_HR_KEYWORDS = [
 
 PREFERRED_SOURCES = [
     "월간노동법률", "노동법률", "worklaw", "고용노동부", "대한민국 정책브리핑",
-    "매일노동뉴스", "연합뉴스", "한국경제", "매일경제", "조선비즈", "머니투데이",
-    "뉴시스", "서울경제", "파이낸셜뉴스", "동아일보", "조선일보", "중앙일보",
+    "매일노동뉴스", "연합뉴스", "뉴시스", "뉴스1", "한국경제", "매일경제",
+    "조선비즈", "머니투데이", "서울경제", "파이낸셜뉴스", "동아일보",
+    "조선일보", "중앙일보", "전자신문", "한겨레", "경향신문",
 ]
 
 RULES = [
-    ("노무사건", ["임금체불", "부당해고", "직장내괴롭힘", "괴롭힘", "산재", "중대재해", "노동위원회", "성희롱", "성추행", "체불", "기소", "구속", "검찰"]),
-    ("법령·제도", ["근로기준법", "고용노동부", "시행령", "개정", "감독관", "육아휴직", "연차", "산안법", "위험성평가", "기간제", "근로자추정제", "행정해석"]),
-    ("보상·근로시간", ["임금", "최저임금", "통상임금", "포괄임금", "성과급", "연장근로", "주52시간", "퇴직금", "퇴직연금", "임금피크", "보상휴가", "휴게시간"]),
-    ("판례·분쟁", ["법원", "판결", "대법원", "노동위", "노조", "파업", "성차별", "징계", "민주노총", "임단협", "교섭", "선고"]),
+    ("조직·인재", ["희망퇴직", "구조조정", "인력재편", "인력 재편", "조직개편", "사명 변경", "임원인사", "승진", "조직문화", "성과관리", "리더십", "온보딩"]),
+    ("노무사건", ["임금체불", "부당해고", "직장내괴롭힘", "직장 내 괴롭힘", "괴롭힘", "산재", "중대재해", "산업안전", "노동위원회", "성희롱", "성추행", "체불", "기소", "구속", "검찰"]),
+    ("판례·분쟁", ["대법원", "법원", "판결", "선고", "무죄", "노란봉투법", "원하청", "노동위", "노조", "파업", "성차별", "징계", "민주노총", "임단협", "교섭"]),
+    ("법령·제도", ["근로기준법", "고용노동부", "시행령", "개정", "감독관", "육아휴직", "연차", "산안법", "위험성평가", "기간제", "근로자추정제", "행정해석", "정년연장", "정년", "연말정산", "세액공제"]),
+    ("보상·근로시간", ["통상임금", "포괄임금", "최저임금", "성과급", "연장근로", "주52시간", "퇴직금", "퇴직연금", "임금피크", "보상휴가", "휴게시간", "복지포인트", "연봉 동결", "임금"]),
     ("HR테크·AI", ["AI", "인공지능", "HR테크", "HRD", "HRM", "자동화", "데이터", "플랫폼"]),
-    ("조직·인재", ["조직문화", "구조조정", "희망퇴직", "성과관리", "리더십", "온보딩", "정년", "임원인사", "승진"]),
-    ("채용·시장", ["채용", "구직", "일자리", "신입", "경력직", "고용률", "취업자", "구인"]),
+    ("채용·시장", ["채용", "구직", "일자리", "신입", "경력직", "고용률", "취업자", "구인", "인력 빼가기", "인재유출"]),
+]
+
+# 핵심 이슈 중복 판정 및 1일 1건 상한 적용용 토픽 키워드
+ISSUE_TOPICS = [
+    "희망퇴직", "정년연장", "임금체불", "통상임금", "포괄임금", "직장내괴롭힘",
+    "괴롭힘", "중대재해", "산재", "복지포인트", "연말정산", "세액공제",
+    "연봉동결", "퇴직연금", "노란봉투법", "임단협", "육아휴직", "최저임금",
+    "부당해고", "사명변경", "임원인사",
 ]
 
 
@@ -103,11 +112,43 @@ def strip_html(raw: str) -> str:
     return txt
 
 
+def normalize_title_text(title: str) -> str:
+    txt = re.sub(r"\[[^\]]+\]|\([^\)]+\)", " ", title.lower())
+    # 자주 띄어쓰기가 갈리는 핵심 복합어 통일
+    phrase_map = [
+        ("직장 내 괴롭힘", "직장내괴롭힘"),
+        ("연봉 동결", "연봉동결"),
+        ("인력 재편", "인력재편"),
+        ("사명 변경", "사명변경"),
+        ("사명 바꾼다", "사명변경"),
+        ("특별 퇴직금", "특별퇴직금"),
+        ("중대재해처벌법", "중대재해"),
+        ("정년 연장", "정년연장"),
+        ("임금 체불", "임금체불"),
+        ("임원 인사", "임원인사"),
+        ("퇴직 연금", "퇴직연금"),
+        ("복지 포인트", "복지포인트"),
+    ]
+    for src, dst in phrase_map:
+        txt = txt.replace(src, dst)
+    return txt
+
+
 def tokenize_title(title: str) -> set:
-    cleaned = re.sub(r"\[[^\]]+\]|\([^\)]+\)", " ", title.lower())
+    cleaned = normalize_title_text(title)
     cleaned = re.sub(r"[^가-힣a-z0-9\s]", " ", cleaned)
-    stopwords = {"관련", "위한", "대해", "통해", "오늘", "내년", "올해", "기사", "단독", "속보", "뉴스"}
+    stopwords = {
+        "관련", "위한", "대해", "통해", "오늘", "내년", "올해", "기사", "단독",
+        "속보", "뉴스", "실시", "신청", "접수", "대상", "직원", "발표", "추진",
+        "확대", "속도", "최대", "지급", "종합", "결산", "가능", "예정", "전년",
+        "기준", "이상", "이하", "미만", "개시", "돌입", "본격", "본격화",
+    }
     return {w for w in cleaned.split() if len(w) >= 2 and w not in stopwords}
+
+
+def extract_issue_topics(title: str) -> set:
+    norm = normalize_title_text(title).replace(" ", "")
+    return {kw for kw in ISSUE_TOPICS if kw in norm}
 
 
 def is_similar_title(t1: str, t2: str) -> bool:
@@ -115,10 +156,18 @@ def is_similar_title(t1: str, t2: str) -> bool:
     b = tokenize_title(t2)
     if not a or not b:
         return False
-    inter = len(a & b)
-    union = len(a | b)
-    return union > 0 and (inter / union) >= 0.42
-
+    common = a & b
+    union = a | b
+    jaccard = len(common) / len(union) if union else 0.0
+    if jaccard >= 0.34:
+        return True
+    # 핵심 토픽(희망퇴직, 정년연장 등)이 겹치고 추가 단어(기업명·은행권·수치 등)도 1개 이상 겹치면 동일 이슈로 판정
+    topics1 = extract_issue_topics(t1)
+    topics2 = extract_issue_topics(t2)
+    shared_topics = topics1 & topics2
+    if shared_topics and len(common) >= 2:
+        return True
+    return False
 
 def is_relevant_corporate_hr(title: str, source: str, link: str) -> bool:
     t_low = title.lower()
@@ -146,7 +195,9 @@ def score_article(title: str, source: str) -> int:
         if kw in t_low:
             score += w
     if any(ps in s_low for ps in PREFERRED_SOURCES):
-        score += 3
+        score += 5
+    if any(major in s_low for major in ("연합뉴스", "뉴시스", "뉴스1", "한국경제", "매일경제", "조선일보", "중앙일보", "동아일보", "서울경제", "머니투데이", "월간노동법률", "노동법률", "고용노동부")):
+        score += 2
     return score
 
 
@@ -243,7 +294,12 @@ def main():
 
     existing_articles = load_existing_articles("articles.json")
     seen_urls = {(a.get("url") or "").strip() for a in existing_articles if a.get("url")}
-    seen_titles = [a.get("title", "") for a in existing_articles]
+    recent_cutoff = (window_end - timedelta(days=7)).strftime("%Y-%m-%d")
+    seen_titles = [
+        a.get("title", "")
+        for a in existing_articles
+        if (a.get("scrapedDate") or a.get("date", "")) >= recent_cutoff
+    ]
 
     all_items = []
     for rss_url in RSS_URLS:
@@ -289,15 +345,23 @@ def main():
             "score": score_article(title, source),
         })
 
-    # 중요도 점수 우선 정렬 후 유사 제목 중복 제거 (같은 이슈 1건만 유지)
+    # 중요도 점수·메이저 언론사 우선 정렬 후
+    # 1) 최근 7일 내 동일·유사 이슈 제외
+    # 2) 당일 동일 사건 중복 제거
+    # 3) 같은 핵심 토픽(예: 희망퇴직, 정년연장) 당일 최대 1건 제한
     raw_candidates.sort(key=lambda c: (c["score"], c["dt"]), reverse=True)
     deduped = []
+    used_daily_topics = set()
     for c in raw_candidates:
         if any(is_similar_title(c["title"], t) for t in seen_titles):
             continue
         if any(is_similar_title(c["title"], d["title"]) for d in deduped):
             continue
+        c_topics = extract_issue_topics(c["title"])
+        if c_topics and (c_topics & used_daily_topics):
+            continue
         deduped.append(c)
+        used_daily_topics.update(c_topics)
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     ai_picks = summarize_with_gemini(deduped, api_key) if api_key else None
